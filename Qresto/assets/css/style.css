@@ -1,0 +1,9 @@
+.dashboard-card{
+    transition: 0.2s;
+    border-radius: 10px;
+}
+.dashboard-card:hover{
+   transform: scale(1.03);
+   box-shadow: 0 6px 16px rgba(0, 0, 0, 15);
+   
+}
