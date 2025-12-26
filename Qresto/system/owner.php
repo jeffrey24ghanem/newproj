@@ -3,7 +3,6 @@
 ## date: 2024-06-15
 ## description: Owner functions for managing menu categories and items
 
-// include_once("db.php");
 function get_categories($venue_id){
     global $con;
     $stmt=$con->prepare("SELECT category_id,name FROM menu_category WHERE branch_id=? ORDER BY name ASC");
@@ -106,4 +105,84 @@ function get_user_by_email($email){
     $stmt->execute();
     return $stmt->get_result()->fetch_assoc();
 }
+function get_reservations_by_venue($venue_id){
+    global $con;
+    $stmt=$con->prepare("SELECT r.reservation_id,r.scheduled_at,r.status,u.full_name,u.email FROM reservation r JOIN customer c ON r.customer_id= c.customer_id JOIN user u ON c.user_id=u.user_id WHERE r.venue_id=? ORDER BY r.scheduled_at ASC");
+    $stmt->bind_param("i",$venue_id);
+    $stmt->execute();
+    return $stmt->get_result();
+}
+
+function update_reservation_status($reservation_id,$status){
+
+    global $con;
+    $stmt=$con->prepare("UPDATE reservation SET status=? WHERE reservation_id=?");
+    $stmt->bind_param("si",$status,$reservation_id);
+    return $stmt->execute();
+}
+
+function get_loyalty_rules($venue_id){
+    global $con;
+    $stmt=$con->prepare("SELECT * FROM loyalty_rule WHERE venue_id=?");
+    $stmt->bind_param("i",$venue_id);
+    $stmt->execute();
+    return $stmt->get_result();
+}
+
+function save_loyalty_rule($venue_id,$points_per_dollar,$min_redeem,$is_active){
+    global $con;
+    $check=$con->prepare("SELECT rule_id FROM loyalty_rule WHERE venue_id=?");
+    $check->bind_param("i",$venue_id);
+    $check->execute();
+    $exists=$check->get_result()->num_rows >0;
+    if($exists){
+        $stmt=$con->prepare("UPDATE loyalty_rule SET  points_per_dollar=?,min_redeem=?,is_active=? WHERE venue_id=?");
+        $stmt->bind_param("diii",$points_per_dollar,$min_redeem,$is_active,$venue_id);
+    }
+    else{
+        $stmt=$con->prepare("INSERT INTO loyalty_rule(venue_id,points_per_dollar,min_redeem,is_active) VALUE (?,?,?,?)");
+    }
+    return $stmt->execute();
+}
+
+function get_total_revenue($venue_id){
+    global $con;
+    $stmt=$con->prepare("SELECT IFNULL(SUM(total_amount),0) AS revenue FROM orders WHERE venue_id=? AND status='completed'");
+    $stmt->bind_param("i",$venue_id);
+    $stmt->execute();
+    return $stmt->get_result()->fetch_assoc()['revenue'];
+}
+
+function get_total_orders($venue_id){
+    global $con;
+    $stmt=$con->prepare("SELECT cont(*)  AS total FROM orders WHERE venue_id=?");
+    $stmt->bind_param("i",$venue_id);
+    $stmt->execute();
+    return $stmt->get_result()->fetch_assoc()['total'];
+}
+
+function get_total_reservations($venue_id){
+    global $con;
+    $stmt=$con->prepare("SELECT COUNT(*) AS total FROM reservation WHERE venue_id=?");
+    $stmt->bind_param("i",$venue_id);
+    $stmt->execute();
+    return $stmt->get_result()->fetch_assoc()['total'];
+}
+
+function get_loyal_customer_count($venue_id){
+    global $con;
+    $stmt=$con->prepare("SELECT COUNT(DISTINCT customer_id) AS total FROM loyalty_points where venue_id=? AND points_redeemed >150");
+    $stmt->bind_param("i",$venue_id);
+    $stmt->execute();
+    return $stmt->get_result()->fetch_assoc()['total'];
+}
+
+function get_top_items($venue_id,$limit=5){
+    global $con;
+    $stmt=$con->prepare("SELECT mi.name,COUNT(oi.quantuty) AS qty FROM order_item oi JOIN menu_item mi ON oi.item_id=mi.item_id JOIN orders o ON oi.order_id=o.order_id WHERE o.venue_id=? GROUP BY mi.item_id ORDER BY qty DESC LIMIT ?");
+    $stmt->bind_param("ii",$venue_id,$limit);
+    $stmt->execute();
+return $stmt->get_result();
+
+}   
 ?>
