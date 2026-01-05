@@ -1,0 +1,228 @@
+@import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Lora', serif;
+    background: linear-gradient(135deg, #2c1810 0%, #1a0f08 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    background: linear-gradient(to bottom, #1a1410, #0f0a06);
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+    max-width: 450px;
+    width: 100%;
+    border: 1px solid rgba(219, 142, 66, 0.2);
+}
+
+.header {
+    background: linear-gradient(135deg, #d97236 0%, #c85a1f 100%);
+    padding: 40px 30px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.header h1 {
+    color: #fff;
+    font-size: 32px;
+    margin-bottom: 8px;
+    position: relative;
+    z-index: 1;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.header p {
+    color: #fff5e6;
+    font-size: 14px;
+    position: relative;
+    z-index: 1;
+    font-weight: bold;
+}
+
+.form-container {
+    padding: 40px 30px;
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+label {
+    display: block;
+    color: #db8e42;
+    font-size: 14px;
+    margin-bottom: 8px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid rgba(219, 142, 66, 0.3);
+    background: rgba(42, 28, 18, 0.5);
+    border-radius: 10px;
+    color: #f5e6d3;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    font-family: 'Lora', serif;
+}
+
+input:focus {
+    outline: none;
+    border-color: #db8e42;
+    background: rgba(42, 28, 18, 0.8);
+    box-shadow: 0 0 20px rgba(219, 142, 66, 0.2);
+}
+
+input::placeholder {
+    color: #8b7355;
+}
+
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+}
+
+.remember-me input[type="checkbox"] {
+    width: auto;
+    margin-right: 10px;
+    cursor: pointer;
+    accent-color: #d97236;
+}
+
+.remember-me label {
+    margin: 0;
+    color: #c9b098;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.forgot-password {
+    color: #db8e42;
+    text-decoration: none;
+    font-size: 13px;
+    transition: color 0.3s ease;
+}
+
+.forgot-password:hover {
+    color: #d97236;
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, #d97236 0%, #c85a1f 100%);
+    border: none;
+    border-radius: 10px;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 5px 15px rgba(217, 114, 54, 0.3);
+    font-weight: bold;
+}
+
+.btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(217, 114, 54, 0.4);
+}
+
+.btn-submit:active {
+    transform: translateY(0);
+}
+
+.btn-guest {
+    width: 100%;
+    padding: 16px;
+    background: transparent;
+    border: 2px solid rgba(219, 142, 66, 0.5);
+    border-radius: 10px;
+    color: #db8e42;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-guest:hover {
+    background: rgba(219, 142, 66, 0.1);
+    border-color: #db8e42;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(219, 142, 66, 0.2);
+}
+
+.btn-guest:active {
+    transform: translateY(0);
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    margin: 25px 0;
+}
+
+.divider::before,
+.divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(219, 142, 66, 0.2);
+}
+
+.divider span {
+    color: #8b7355;
+    padding: 0 15px;
+    font-size: 13px;
+}
+
+.social-login {
+    text-align: center;
+    color: #c9b098;
+    font-size: 14px;
+}
+
+.social-login a {
+    color: #db8e42;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.social-login a:hover {
+    color: #d97236;
+}
+
+#errorMsg {
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-size: 14px;
+}

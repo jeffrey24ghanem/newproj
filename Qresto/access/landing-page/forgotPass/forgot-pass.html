@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reset Password - Dine Smart</title>
+    <link rel="stylesheet" href="forgot-pass.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Reset Password</h1>
+            <p>We'll help you recover your account</p>
+        </div>
+        
+        <div class="form-container">
+            <!-- Step 1 -->
+            <div id="step1" class="step active">
+                <p class="info-text">Enter the email address or username associated with your account.</p>
+                <div id="errorMsg1" class="error-message" style="display:none;"></div>
+                <form id="fetcherForm">
+                    <div class="form-group">
+                        <label for="fetcher">Email or Username</label>
+                        <input type="text" id="fetcher" name="fetcher" placeholder="Enter your email or username" required>
+                    </div>
+                    <button type="submit" class="btn-submit">Continue</button>
+                    
+                </form>
+                <button type="button" class="btn-secondary" id="createAccountBtn" onclick="alert('clicked!'); window.location.href='../Registration/register.html';"><a href="../Registration/register.php">Create New Account</a></button>
+            </div>
+
+            <!-- Step 2 -->
+            <div id="step2" class="step">
+                <p class="info-text">We've sent a verification code to your email. Please enter it below.</p>
+                <div id="errorMsg2" class="error-message" style="display:none;"></div>
+                <div id="successMsg2" class="success-message" style="display:none;"></div>
+                <form id="codeForm">
+                    <div class="form-group">
+                        <input type="text" id="code" name="code" placeholder="Enter 6-digit code" maxlength="6" required>
+                    </div>
+                    <div id="attemptsCounter" class="attempts-counter"></div>
+                    <button type="submit" class="btn-submit">Verify Code</button>
+                    <button type="button" class="btn-secondary" id="resendCodeBtn">Resend Code</button>
+                </form>
+            </div>
+
+            <!-- Step 3 -->
+            <div id="step3" class="step">
+                <p class="info-text">Create a new password for your account.</p>
+                <div id="errorMsg3" class="error-message" style="display:none;"></div>
+                <div id="successMsg3" class="success-message" style="display:none;"></div>
+                <form id="passwordForm">
+                    <div class="form-group">
+                        <label for="passA">New Password</label>
+                        <input type="password" id="passA" name="passA" placeholder="Enter new password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="passB">Confirm Password</label>
+                        <input type="password" id="passB" name="passB" placeholder="Re-enter new password" required>
+                    </div>
+                    <button type="submit" class="btn-submit">Reset Password</button>
+                </form>
+            </div>
+
+            <div class="divider"><span>or</span></div>
+            <div class="social-login">
+                Remember your password? <a href="../login/login.html">Sign In</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Link JS at the bottom -->
+    <script src="forgot_password.js"></script>
+</body>
+</html>

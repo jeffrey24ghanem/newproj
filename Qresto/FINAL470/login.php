@@ -7,7 +7,7 @@ if (!isset($_POST['email'], $_POST['pass'])) {
 }
 $email = trim($_POST['email']);
 $password = $_POST['pass'];
-$stmt = $conn->prepare("SELECT id, name, password FROM users WHERE email = ?");
+$stmt = $conn->prepare("SELECT id, name, password FROM users  WHERE email = ?");
 $stmt->bind_param("s", $email);
 $stmt->execute();
 $result = $stmt->get_result();

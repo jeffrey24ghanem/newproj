@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qresto - Smart Restaurant Experience</title>
+    <link rel="stylesheet" href="landing.css">
+</head>
+<body>
+    <div class="container">
+        <div class="left-section">Qresto</div>
+        <div class="right-section">
+            <a href="../../map.php"><p>Find Restaurants</p></a>
+            <a href="#about"><p>About</p></a>
+            <a href="../Registration/register.html"><p>Register Now</p></a>
+            <a href="../login/login.html"><p>Login</p></a>
+        </div>
+    </div>
+
+    <script>
+        // QR Detection Script
+        function checkForQRParams() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const qrParams = ['table', 'venue', 'qr', 't', 'v', 'code'];
+            
+            for (let param of qrParams) {
+                if (urlParams.has(param)) {
+                    // Redirect to QR entry handler
+                    window.location.href = '../../qr_entry.php' + window.location.search;
+                    return;
+                }
+            }
+        }
+
+        // Check on page load
+        checkForQRParams();
+
+        // Listen for hash changes (for QR apps that use hash)
+        window.addEventListener('hashchange', checkForQRParams);
+        
+        // Listen for URL changes
+        window.addEventListener('popstate', checkForQRParams);
+    </script>
+</body>
+</html>

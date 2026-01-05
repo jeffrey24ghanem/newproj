@@ -13,8 +13,9 @@ function require_login(){
 }
 function require_owner(){
     require_login();
+      
     $role = get_user_rol();
-    if($role !== 'owner'){
+    if($role !== 2){
         header("location: /error.php?type=unauthorized");
         exit();
     }

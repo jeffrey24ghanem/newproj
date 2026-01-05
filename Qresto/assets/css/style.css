@@ -1,9 +1,207 @@
-.dashboard-card{
-    transition: 0.2s;
-    border-radius: 10px;
+/* ===============================
+   QRESTO PRIME DESIGN SYSTEM
+   =============================== */
+
+:root {
+  --primary: #4F46E5;
+  --primary-dark: #4338CA;
+  --secondary: #10B981;
+  --danger: #EF4444;
+  --warning: #F59E0B;
+  --dark: #1F2937;
+  --light: #F9FAFB;
+  --gray: #6B7280;
+  --border: #E5E7EB;
+  --radius: 14px;
 }
-.dashboard-card:hover{
-   transform: scale(1.03);
-   box-shadow: 0 6px 16px rgba(0, 0, 0, 15);
-   
+
+/* ===============================
+   BASE RESET
+   =============================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: var(--light);
+  color: var(--dark);
+  line-height: 1.6;
+}
+
+/* ===============================
+   LAYOUT
+   =============================== */
+
+.container {
+  max-width: 1400px;
+  margin: auto;
+  padding: 30px;
+}
+
+.page-title {
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+/* ===============================
+   CARDS
+   =============================== */
+
+.dashboard-card {
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+  padding: 25px;
+  margin-bottom: 30px;
+  transition: all 0.25s ease;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 35px rgba(0,0,0,0.08);
+}
+
+/* ===============================
+   GRID
+   =============================== */
+
+.grid {
+  display: grid;
+  gap: 25px;
+}
+
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+@media (max-width: 900px) {
+  .grid-2, .grid-3, .grid-4 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===============================
+   BUTTONS
+   =============================== */
+
+.btn {
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.25s ease;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: #fff;
+}
+
+.btn-secondary {
+  background: var(--secondary);
+  color: #fff;
+}
+
+/* ===============================
+   FORMS
+   =============================== */
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-label {
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.form-input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  font-size: 14px;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+/* ===============================
+   TABLES
+   =============================== */
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.data-table th {
+  text-align: left;
+  padding: 14px;
+  background: var(--light);
+  font-size: 14px;
+}
+
+.data-table td {
+  padding: 14px;
+  border-top: 1px solid var(--border);
+  font-size: 14px;
+}
+
+/* ===============================
+   BADGES
+   =============================== */
+
+.status-badge {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.badge-success { background: #D1FAE5; color: #065F46; }
+.badge-warning { background: #FEF3C7; color: #92400E; }
+.badge-danger { background: #FEE2E2; color: #991B1B; }
+
+/* ===============================
+   FLASH MESSAGES
+   =============================== */
+
+.flash {
+  padding: 15px;
+  border-radius: var(--radius);
+  margin-bottom: 20px;
+}
+
+.flash-success {
+  background: #ECFDF5;
+  color: #065F46;
+}
+
+.flash-error {
+  background: #FEF2F2;
+  color: #991B1B;
 }

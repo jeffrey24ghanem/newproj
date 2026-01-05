@@ -1,0 +1,52 @@
+@import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&display=swap');
+
+body {
+    margin: 0;
+    height: 100vh;
+    background-image: url("pexels-chanwalrus-958545.jpg");
+    background-size: cover; 
+    background-repeat: no-repeat;  
+    font-family: 'Lora', serif;
+}
+
+.container{
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 7px;
+    font-size: 20px;
+     color: #ffffff;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+     font-weight: bold;
+}
+.right-section{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 40%;
+    margin-right: 20px;
+    
+}
+.left-section{
+    margin-left: 20px;
+    
+}
+.left-section:hover{
+    color: #d97236;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+}
+p{
+    color: #ffffff;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+    transition: all 0.3s ease-in-out;
+}
+
+a{
+    text-decoration: none;
+}
+p:hover{
+    color: #d97236;
+}
+

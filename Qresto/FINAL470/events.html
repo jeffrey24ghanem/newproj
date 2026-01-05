@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EVENTFUL</title>
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="main.js"></script> 
+</head>
+<body>
+    <header>
+        <h1>NextSpot</h1>
+        <nav>
+            <a href="mybooking.html">Bookings</a>
+            <a href="logout.php">Logout</a>
+        </nav>
+    </header>
+    <section class="hero">
+        <h2>browse available events</h2>
+        <p>Discover exciting events happening near you!</p>
+    </section>
+
+    <section class="container">
+        <div class="search">
+            <input type="text" id="searchInput" placeholder="events search">
+        </div>
+        
+        <div class="filter">
+            <button onclick="filterCategory('All')">All</button>
+            <button onclick="filterCategory('Concert')">Music Concert</button>
+            <button onclick="filterCategory('sports')">Sports</button>
+        </div>
+
+        <div class="events" id="listofevents"></div>
+         
+    </section>
+</body>
+</html>

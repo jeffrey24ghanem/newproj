@@ -7,7 +7,8 @@ function get_user_id(){
 }
 
 function get_user_rol(){
-    return $_SESSION['role'] ?? null;
+      
+    return $_SESSION['role_type_id'] ?? null;
 }
 
 function is_logged_in(){

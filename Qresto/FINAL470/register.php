@@ -9,7 +9,7 @@ $confirm_password = $_POST['check-pass'];
 
 if($password === $confirm_password){
 
-    $checkemail=mysqli_query($conn, "SELECT * FROM users WHERE email='$email'");;
+    $checkemail=mysqli_query($conn, "SELECT * FROM users  WHERE email='$email'");;
     if(mysqli_num_rows($checkemail) > 0){
         echo "Email already exists.";
         header("Location: login.html");
