@@ -299,5 +299,23 @@ function create_staff_account(
 
     return $stmt->execute();
 }
+function load_owner_branch_context($user_id) {
+    global $con;
+
+    $stmt = $con->prepare("
+        SELECT 
+            v.venue_id,
+            b.branch_id,
+            b.name AS branch_name
+        FROM venue v
+        JOIN branch b ON b.venue_id = v.venue_id
+        WHERE v.user_id = ?
+        LIMIT 1
+    ");
+    $stmt->bind_param("i", $user_id);
+    $stmt->execute();
+
+    return $stmt->get_result()->fetch_assoc();
+}
 
 ?>

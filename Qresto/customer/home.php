@@ -224,7 +224,7 @@ $con = new mysqli('localhost', 'root', 'Dq1w2e3r4', 'qresto_db');
                     <div style="font-size: 14px; opacity: 0.9;">Customer</div>
                 </div>
                 <div class="user-avatar">
-                    <?php echo strtoupper(substr($_SESSION['user_name'], 0, 1)); ?>
+                    <a href="profile.php"><?php echo strtoupper(substr($_SESSION['user_name'], 0, 1)); ?></a>
                 </div>
             </div>
         </div>

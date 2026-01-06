@@ -4,7 +4,17 @@ require_owner();
 include_once("../system/owner.php");
 include_once("../system/utils.php");
 
-$venue_id = 1;
+$context = load_owner_branch_context($_SESSION['user_id']);
+
+if (!$context) {
+    die("No venue or branch assigned to this owner.");
+}
+
+$_SESSION['venue_id']  = $context['venue_id'];
+$_SESSION['branch_id'] = $context['branch_id'];
+$_SESSION['branch_name'] = $context['branch_name'];
+$venue_id = $_SESSION['venue_id'];
+$branch_id = $_SESSION['branch_id'];
 
 /* ================= HANDLE SAVE ================= */
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -13,7 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $is_active         = isset($_POST['is_active']) ? 1 : 0;
 
     save_loyalty_rule(
-        $venue_id,
+        $branch_id,
         $points_per_dollar,
         $min_redeem,
         $is_active
@@ -24,7 +34,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 /* ================= LOAD CURRENT RULE ================= */
-$result = get_loyalty_rules($venue_id);
+$result = get_loyalty_rules($branch_id);
 $rules  = $result && $result->num_rows > 0
     ? $result->fetch_assoc()
     : [

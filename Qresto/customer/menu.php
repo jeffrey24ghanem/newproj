@@ -36,7 +36,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_to_cart'])) {
             break;
         }
     }
-    
+    unset($item); 
     // If not found, add new item
     if (!$found) {
         $_SESSION['cart'][] = [
@@ -52,11 +52,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_to_cart'])) {
 }
 
 // Get all menu items
-$items_query = "SELECT mi.item_id, mi.name, mi.description, mi.price, mc.name as category 
-               FROM menu_item mi 
-               JOIN menu_category mc ON mi.category_id = mc.category_id 
-               WHERE mc.branch_id = $branch_id 
-               ORDER BY mi.name";
+$items_query = "SELECT mi.item_id,mi.name,mi.description,mi.price, mi.category_id, mc.name AS category FROM menu_item mi JOIN menu_category mc ON mi.category_id = mc.category_id WHERE mc.branch_id = $branch_id ORDER BY mi.name";
 $items_result = $con->query($items_query);
 
 // Calculate cart total
@@ -524,7 +520,7 @@ foreach ($_SESSION['cart'] as $item) {
         <!-- Sidebar -->
         <div class="sidebar">
             <div class="category-list">
-                <button class="category-item active" onclick="filterCategory('all')">
+              <button class="category-item active" onclick="filterCategory('all', this)">
                     <span class="category-icon">🍽️</span>
                     <span>All Items</span>
                 </button>
@@ -539,7 +535,7 @@ foreach ($_SESSION['cart'] as $item) {
                         default => '🍽️'
                     };
                 ?>
-                <button class="category-item" onclick="filterCategory(<?php echo $cat['category_id']; ?>)">
+           <button class="category-item" onclick="filterCategory(<?php echo $cat['category_id']; ?>, this)">
                     <span class="category-icon"><?php echo $icon; ?></span>
                     <span><?php echo htmlspecialchars($cat['name']); ?></span>
                 </button>
@@ -550,7 +546,7 @@ foreach ($_SESSION['cart'] as $item) {
         <!-- Menu Grid -->
         <div class="menu-grid" id="menu-grid">
             <?php while ($item = $items_result->fetch_assoc()): ?>
-            <div class="menu-card" data-category="<?php echo $item['category']; ?>">
+        <div class="menu-card" data-category-id="<?php echo $item['category_id']; ?>">
                 <div class="menu-image">
                     <?php 
                     $emoji = match(strtolower($item['category'])) {
@@ -698,42 +694,34 @@ foreach ($_SESSION['cart'] as $item) {
             }
         }
         
-        // Category filtering
-        function filterCategory(categoryId) {
-            const items = document.querySelectorAll('.menu-card');
-            const buttons = document.querySelectorAll('.category-item');
-            
-            // Update active button
-            buttons.forEach(btn => btn.classList.remove('active'));
-            event.target.classList.add('active');
-            
-            // Filter items
-            items.forEach(item => {
-                if (categoryId === 'all') {
-                    item.style.display = 'block';
-                } else {
-                    const itemCategory = item.getAttribute('data-category').toLowerCase();
-                    const targetCategory = event.target.textContent.toLowerCase().trim();
-                    item.style.display = itemCategory.includes(targetCategory) ? 'block' : 'none';
-                }
-            });
-            
-            // Animate filtered items
+      
+function filterCategory(categoryId, button) {
+    const items = document.querySelectorAll('.menu-card');
+    const buttons = document.querySelectorAll('.category-item');
+
+    // Set active button
+    buttons.forEach(btn => btn.classList.remove('active'));
+    button.classList.add('active');
+
+    items.forEach(item => {
+        const itemCategoryId = item.getAttribute('data-category-id');
+
+        if (categoryId === 'all' || itemCategoryId === categoryId.toString()) {
+            item.style.display = 'block';
+            item.style.opacity = '0';
+            item.style.transform = 'translateY(20px)';
+
             setTimeout(() => {
-                items.forEach((item, index) => {
-                    if (item.style.display === 'block') {
-                        item.style.opacity = '0';
-                        item.style.transform = 'translateY(20px)';
-                        
-                        setTimeout(() => {
-                            item.style.transition = 'all 0.5s ease';
-                            item.style.opacity = '1';
-                            item.style.transform = 'translateY(0)';
-                        }, index * 50);
-                    }
-                });
-            }, 10);
+                item.style.transition = 'all 0.4s ease';
+                item.style.opacity = '1';
+                item.style.transform = 'translateY(0)';
+            }, 50);
+        } else {
+            item.style.display = 'none';
         }
+    });
+}
+
         
         // Close cart when clicking outside
         document.addEventListener('click', (e) => {

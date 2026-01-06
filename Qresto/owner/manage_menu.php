@@ -4,9 +4,19 @@ include_once("../system/auth.php");
 require_owner();
 include_once("../system/owner.php");
 include_once("../system/utils.php");
+include_once "../system/owner.php";
+$context = load_owner_branch_context($_SESSION['user_id']);
 
-$venue_id = 1;
-$categories = get_categories($venue_id);
+if (!$context) {
+    die("No venue or branch assigned to this owner.");
+}
+
+$_SESSION['venue_id']  = $context['venue_id'];
+$_SESSION['branch_id'] = $context['branch_id'];
+$_SESSION['branch_name'] = $context['branch_name'];
+$venue_id = $_SESSION['venue_id'];
+$branch_id = $_SESSION['branch_id'];
+$categories = get_categories($branch_id);
 $category_id = isset($_GET['category']) ? intval($_GET['category']) : null;
 
 if ($_SERVER['REQUEST_METHOD'] === "POST" && isset($_POST['add_item'])) {

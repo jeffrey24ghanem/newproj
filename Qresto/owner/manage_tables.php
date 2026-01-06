@@ -3,18 +3,28 @@ include_once("../system/auth.php");
 require_owner();
 include_once("../system/owner.php");
 include_once("../system/utils.php");
-$venue_id=1;
+$context = load_owner_branch_context($_SESSION['user_id']);
+
+if (!$context) {
+    die("No venue or branch assigned to this owner.");
+}
+
+$_SESSION['venue_id']  = $context['venue_id'];
+$_SESSION['branch_id'] = $context['branch_id'];
+$_SESSION['branch_name'] = $context['branch_name'];
+$venue_id = $_SESSION['venue_id'];
+$branch_id = $_SESSION['branch_id'];
 
 if($_SERVER['REQUEST_METHOD']=="POST" && isset($_POST['add_table'])){
 $code=clean($_POST['table_code']);
 $capacity=intval($_POST['capacity']);
 if($code&&$capacity>0){
-    add_table($venue_id,$code,$capacity);
+    add_table($branch_id,$code,$capacity);
     set_flash("Table added successfully");
     redirect("manage_tables.php");
 }
 }
-$tables=get_tables($venue_id);
+$tables=get_tables($branch_id);
 ?>
 <!DOCTYPE html>
 <html lang="en">

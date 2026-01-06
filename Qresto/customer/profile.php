@@ -525,7 +525,7 @@ $stats = $stats_result->fetch_assoc();
                 <span>🔒</span>
                 <span>Change Password</span>
             </button>
-            
+            </a>
             <button class="action-btn btn-outline" onclick="updatePaymentMethods()">
                 <span>💳</span>
                 <span>Payment Methods</span>

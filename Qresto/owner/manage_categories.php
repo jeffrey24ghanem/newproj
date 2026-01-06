@@ -4,12 +4,22 @@ include_once("../system/auth.php");
 include_once("../system/owner.php");
 include_once("../system/utils.php");
 
-//for now we will use a hardcoded venue id
-$venue_id=1;
+$context = load_owner_branch_context($_SESSION['user_id']);
+
+if (!$context) {
+    die("No venue or branch assigned to this owner.");
+}
+
+$_SESSION['venue_id']  = $context['venue_id'];
+$_SESSION['branch_id'] = $context['branch_id'];
+$_SESSION['branch_name'] = $context['branch_name'];
+
+$venue_id = $_SESSION['venue_id'];
+$branch_id = $_SESSION['branch_id'];
 if($_SERVER['REQUEST_METHOD']==='POST'){
     $name=clean($_POST['name']);
     if(!empty($name)){
-        add_category($venue_id,$name);
+        add_category($branch_id,$name);
         set_flash("Category added successfully");
         redirect("manage_categories.php");
     }else{
@@ -24,7 +34,7 @@ if(isset($_GET['delete'])){
 }
 else{
   
-    $categories=get_categories($venue_id);
+    $categories=get_categories($branch_id);
 
 }
 

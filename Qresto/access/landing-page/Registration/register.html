@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Register - Dine Smart</title>
+    <title>Register - Qresto</title>
     <link rel="stylesheet" href="register.css">
     <style>
         .role-selection {
@@ -53,44 +53,27 @@
 <body>
     <div class="container">
         <div class="header">
-            <h1>Dine Smart</h1>
+            <h1>Qresto</h1>
             <p>Register Now</p>
         </div>
         <div class="form-container">
             <div class="form-section-title">I am a:</div>
             <div class="role-selection">
-                <div class="role-option">
-                    <input type="radio" id="role1" name="role" value="1" required>
-                    <label for="role1" class="role-card">
+                <a class="role-option" href="register.php?type=customer">
+                    <div class="role-card">
                         <div class="role-title">Customer</div>
-                    </label>
-                </div>
-                <div class="role-option">
-                    <input type="radio" id="role2" name="role" value="2">
-                    <label for="role2" class="role-card">
+                    </div>
+                </a>
+                <a class="role-option" href="owner_register.php">
+                    <div class="role-card">
                         <div class="role-title">Restaurant Owner</div>
-                    </label>
-                </div>
+                    </div>
+                </a>
             </div>
-            <button type="button" id="nextBtn" class="btn-submit">NEXT</button>
-            <button type="button" class="btn-guest" onclick="window.location.href='menu.php?guest=true'">CONTINUE AS A GUEST</button>
+            <button type="button" class="btn-guest" onclick="window.location.href='/customer/home.php?guest=true'">CONTINUE AS A GUEST</button>
             <div class="divider"><span>or</span></div>
             <div class="social-login">Already have an account? <a href="../login/login.html">Sign In</a></div>
         </div>
     </div>
-    <script>
-        document.getElementById('nextBtn').addEventListener('click', function() {
-            const selectedRole = document.querySelector('input[name="role"]:checked');
-            if (!selectedRole) {
-                alert('Please select a role.');
-                return;
-            }
-            if (selectedRole.value === '1') {
-                window.location.href = 'register.php'; // Redirect to customer form
-            } else {
-                window.location.href = 'owner-form.html'; // Redirect to owner form
-            }
-        });
-    </script>
 </body>
 </html>

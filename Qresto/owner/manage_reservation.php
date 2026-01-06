@@ -5,7 +5,17 @@ include_once("../system/owner.php");
 include_once("../system/utils.php");
 
 $page_title = "Reservations Management";
-$venue_id = 1;
+$context = load_owner_branch_context($_SESSION['user_id']);
+
+if (!$context) {
+    die("No venue or branch assigned to this owner.");
+}
+
+$_SESSION['venue_id']  = $context['venue_id'];
+$_SESSION['branch_id'] = $context['branch_id'];
+$_SESSION['branch_name'] = $context['branch_name'];
+$venue_id = $_SESSION['venue_id'];
+$branch_id = $_SESSION['branch_id'];
 
 if(isset($_GET['id'], $_GET['action'])){
     $res_id = intval($_GET['id']);
@@ -18,7 +28,7 @@ if(isset($_GET['id'], $_GET['action'])){
     }
 }
 
-$reservations = get_reservations_by_venue($venue_id);
+$reservations = get_reservations_by_venue($branch_id);
 ?>
 <!DOCTYPE html>
 <html lang="en">

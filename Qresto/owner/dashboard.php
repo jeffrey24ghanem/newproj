@@ -1,7 +1,17 @@
 <?php 
 include_once "../system/auth.php";
-// require_owner();
+require_owner();
 include_once "../system/utils.php";
+include_once "../system/owner.php";
+$context = load_owner_branch_context($_SESSION['user_id']);
+
+if (!$context) {
+    die("No venue or branch assigned to this owner.");
+}
+
+$_SESSION['venue_id']  = $context['venue_id'];
+$_SESSION['branch_id'] = $context['branch_id'];
+$_SESSION['branch_name'] = $context['branch_name'];
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -193,7 +203,10 @@ include_once "../system/utils.php";
         
         <!-- Welcome Card -->
         <div class="welcome-card">
-            <h1 class="welcome-title">Welcome, Restaurant Owner! 👋</h1>
+           <h1 class="welcome-title">
+    Welcome, <?= htmlspecialchars($_SESSION['branch_name']) ?> 👋
+</h1>
+
             <p class="welcome-subtitle">Manage your restaurant, staff, menu, tables, reservations, and analytics from one dashboard.</p>
         </div>
         

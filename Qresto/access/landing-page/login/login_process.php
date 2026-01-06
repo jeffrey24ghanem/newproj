@@ -56,22 +56,59 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 setcookie('remembered_email', '', time() - 3600, '/');
             }
           
-            // Redirect based on role
-            switch($user['role_type_id']) {
-                case 1: // customer
-                    $redirect = '/customer/home.php';
-                    break;
-                case 2: // restaurant_owner
-                    $redirect = '/owner/dashboard.php';
-                    break;
-                case 3: // waiter
-                    $redirect = '/waiter/dashboard.php';
-                    break;
-                case 4: // admin
-                    $redirect = '/admin/admin_dashboard.php';
-                    break;
-                default:
-                    $redirect = '/customer/home.php';
+            // Redirect based on role; prefer staff role (waiter/chef) when present
+            $basePath = ''; // explicit base path
+
+            // Check staff role
+           $staff_role = null;
+$staff_branch_id = null;
+
+if (in_array($user['role_type_id'], [3, 4])) { // waiter or admin
+    $staff_stmt = $con->prepare(
+        "SELECT role, branch_id FROM staff WHERE staff_id = ? LIMIT 1"
+    );
+    $staff_stmt->bind_param('i', $user['user_id']);
+    $staff_stmt->execute();
+
+    $staff_res = $staff_stmt->get_result();
+    if ($staff_res && $staff_res->num_rows === 1) {
+        $staff_row = $staff_res->fetch_assoc();
+        $staff_role = $staff_row['role'] ?? null;
+        $staff_branch_id = $staff_row['branch_id'] ?? null;
+    }
+
+    $staff_stmt->close();
+}
+          
+            if ($staff_role === 'waiter') {
+                if ($staff_branch_id) {
+                    $_SESSION['branch_id'] = $staff_branch_id;
+                }
+                $redirect = $basePath . '/waiter/waiter/dashboard.php';
+            } elseif ($staff_role === 'chef') {
+                if ($staff_branch_id) {
+                    $_SESSION['branch_id'] = $staff_branch_id;
+                }
+                $redirect = $basePath . '/kitchen/ticket.php';
+            } else {
+                // Fallback to role_type_id mapping
+                switch($user['role_type_id']) {
+                    case 1: // customer
+                        $redirect = $basePath . '/customer/branches_map.php';
+                        break;
+                    case 2: // restaurant_owner
+                        $redirect = $basePath . '/owner/dashboard.php';
+                        break;
+                    case 3: // waiter
+                        $redirect = $basePath . '/waiter/waiter/dashboard.php';
+                        break;
+                    case 4: // admin
+                        // Treat admin as kitchen lead for now
+                        $redirect = $basePath . '/kitchen/ticket.php';
+                        break;
+                    default:
+                        $redirect = $basePath . '/customer/home.php';
+                }
             }
             
             echo json_encode([

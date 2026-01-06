@@ -11,13 +11,28 @@ $con = new mysqli('localhost', 'root', 'Dq1w2e3r4', 'qresto_db');
 
 $user_id = $_SESSION['user_id'];
 $table_id = $_SESSION['table_id'] ?? 1;
+// Handle payment action
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['pay_bill']) && isset($_POST['order_id'])) {
+    $order_id_to_pay = intval($_POST['order_id']);
+    
+    // Update order status to 'paid'
+    $con->query("UPDATE `order` SET status_id = (SELECT status_id FROM order_status WHERE name='paid' LIMIT 1) WHERE order_id=$order_id_to_pay");
+
+    // Optionally clear table session
+    unset($_SESSION['table_id']);
+
+    // Return JSON response for AJAX
+    echo json_encode(['success' => true]);
+    exit();
+}
 
 // Get latest order for this table
-$bill_query = "SELECT o.order_id, o.total_amount, o.created_at, os.name as status 
+$bill_query = "SELECT o.order_id, o.total_amount, o.created_at, o.table_id, os.name as status 
                FROM `order` o 
                LEFT JOIN order_status os ON o.status_id = os.status_id
                WHERE o.user_id = $user_id 
                AND o.table_id = $table_id
+               AND os.name != 'paid'
                ORDER BY o.created_at DESC 
                LIMIT 1";
 $bill_result = $con->query($bill_query);
@@ -26,6 +41,7 @@ $bill = null;
 $order_items = [];
 $tax_rate = 0.10;
 $service_fee = 2.00;
+$loyalty_points = 0; // Initialize points
 
 if ($bill_result->num_rows > 0) {
     $bill = $bill_result->fetch_assoc();
@@ -45,6 +61,41 @@ if ($bill_result->num_rows > 0) {
     $subtotal = $bill['total_amount'];
     $tax_amount = $subtotal * $tax_rate;
     $grand_total = $subtotal + $tax_amount + $service_fee;
+
+    // --- LOYALTY POINTS LOGIC ---
+    // Get active loyalty rule for venue
+    $rule_stmt = $con->prepare("SELECT points_per_dollar, min_redeem_points 
+                                FROM loyalty_rules 
+                                WHERE venue_id=? AND is_active=1 
+                                ORDER BY created_at DESC LIMIT 1");
+    $rule_stmt->bind_param("i", $_SESSION['venue_id']);
+    $rule_stmt->execute();
+    $rule_result = $rule_stmt->get_result();
+
+    if($rule_result->num_rows > 0){
+        $rule = $rule_result->fetch_assoc();
+        $points_per_dollar = $rule['points_per_dollar'];
+        $min_redeem_points = $rule['min_redeem_points'];
+        // Calculate earned points (rounded down)
+        $loyalty_points = floor($subtotal * $points_per_dollar);
+
+        // Check if user already has points record for this venue
+        $lp_check = $con->query("SELECT id, points_earned, points_redeemed 
+                                 FROM loyalty_points 
+                                 WHERE customer_id=$user_id 
+                                 AND venue_id={$_SESSION['venue_id']} LIMIT 1");
+        if($lp_check->num_rows > 0){
+            $lp = $lp_check->fetch_assoc();
+            $new_points = $lp['points_earned'] + $loyalty_points;
+            $con->query("UPDATE loyalty_points 
+                         SET points_earned=$new_points, last_updated=NOW() 
+                         WHERE id={$lp['id']}");
+        } else {
+            $con->query("INSERT INTO loyalty_points (customer_id, venue_id, points_earned, points_redeemed) 
+                         VALUES ($user_id, {$_SESSION['venue_id']}, $loyalty_points, 0)");
+        }
+    }
+    $rule_stmt->close();
 }
 ?>
 <!DOCTYPE html>
@@ -340,7 +391,7 @@ if ($bill_result->num_rows > 0) {
                 <div class="info-section">
                     <h3>Bill To</h3>
                     <p><?php echo $_SESSION['user_name']; ?></p>
-                    <p>Table <?php echo $_SESSION['table_number']; ?></p>
+                    <p>Table <?php echo $bill['table_id']; ?></p>
                 </div>
                 
                 <div class="info-section">
@@ -374,6 +425,8 @@ if ($bill_result->num_rows > 0) {
                     </tbody>
                 </table>
             </div>
+
+         
             
             <!-- Totals -->
             <div class="invoice-totals">
@@ -449,21 +502,58 @@ if ($bill_result->num_rows > 0) {
             event.target.classList.add('active');
         }
         
-        function processPayment() {
-            if (confirm(`Process payment of $<?php echo isset($grand_total) ? number_format($grand_total, 2) : '0.00'; ?> via ${selectedPayment.toUpperCase()}?`)) {
-                // Show success animation
-                const btn = document.querySelector('.pay-btn');
+function processPayment() {
+    if (confirm(`Process payment of $<?php echo isset($grand_total) ? number_format($grand_total, 2) : '0.00'; ?> via ${selectedPayment.toUpperCase()}?`)) {
+        // Disable button immediately
+        const btn = document.querySelector('.pay-btn');
+        btn.disabled = true;
+        btn.innerHTML = 'Processing...';
+
+        // Send AJAX request to same page
+        fetch("", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/x-www-form-urlencoded"
+            },
+            body: "pay_bill=1&order_id=<?php echo $bill ? $bill['order_id'] : 0; ?>"
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
                 btn.innerHTML = '✅ Payment Successful!';
                 btn.style.background = '#10B981';
-                btn.disabled = true;
-                
-                // Redirect after delay
-                setTimeout(() => {
-                    alert('Payment processed successfully! Thank you for your business.');
-                    window.location.href = 'home.php';
-                }, 1500);
+
+                // Remove bill UI immediately
+                document.querySelector('.invoice-container').innerHTML = `
+                    <div class="no-bill">
+                        <div class="no-bill-icon">💰</div>
+                        <h2 class="no-bill-title">No Active Bill</h2>
+                        <p class="no-bill-description">
+                            There's no active bill for your table at the moment. 
+                            Place an order first to generate your bill.
+                        </p>
+                        <a href="menu.php" style="display: inline-flex; align-items: center; gap: 10px; padding: 15px 30px; background: var(--primary); color: white; text-decoration: none; border-radius: 12px; font-weight: 600;">
+                            <span>Browse Menu</span>
+                            <span>→</span>
+                        </a>
+                    </div>
+                `;
+            } else {
+                btn.disabled = false;
+                btn.innerHTML = 'Pay $<?php echo number_format($grand_total, 2); ?>';
+                alert('Payment failed. Please try again.');
             }
-        }
+        })
+        .catch(err => {
+            btn.disabled = false;
+            btn.innerHTML = 'Pay $<?php echo number_format($grand_total, 2); ?>';
+            alert('Error processing payment.');
+            console.error(err);
+        });
+    }
+}
+
+
         
         // Print invoice
         function printInvoice() {

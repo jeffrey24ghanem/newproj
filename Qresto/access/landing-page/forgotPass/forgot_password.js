@@ -51,7 +51,10 @@ fetcherForm.addEventListener('submit', async (e)=>{
 
     try {
         const res = await fetch('forgot_password.php',{method:'POST',body:formData});
-        const data = await res.json();
+        const text = await res.text();
+        let data;
+        try { data = JSON.parse(text); } catch(e){ throw new Error(text || 'Server error'); }
+        if (!res.ok) { throw new Error(data.message || 'Server error'); }
 
         if(data.success){
             // Show code for testing if returned
@@ -86,7 +89,10 @@ codeForm.addEventListener('submit', async (e)=>{
 
     try {
         const res = await fetch('forgot_password.php',{method:'POST',body:formData});
-        const data = await res.json();
+        const text = await res.text();
+        let data;
+        try { data = JSON.parse(text); } catch(e){ throw new Error(text || 'Server error'); }
+        if (!res.ok) { throw new Error(data.message || 'Server error'); }
 
         if(data.success){
             showSuccess(successMsg2, data.message);
@@ -111,7 +117,10 @@ resendCodeBtn.addEventListener('click', async ()=>{
     console.log('resend_code');
     try {
         const res = await fetch('forgot_password.php',{method:'POST',body:formData});
-        const data = await res.json();
+        const text = await res.text();
+        let data;
+        try { data = JSON.parse(text); } catch(e){ throw new Error(text || 'Server error'); }
+        if (!res.ok) { throw new Error(data.message || 'Server error'); }
 
         if(data.success){
             const message = data.message + (data.code ? ` (Test code: ${data.code})` : '');
@@ -144,7 +153,10 @@ passwordForm.addEventListener('submit', async (e)=>{
 
     try {
         const res = await fetch('forgot_password.php',{method:'POST',body:formData});
-        const data = await res.json();
+        const text = await res.text();
+        let data;
+        try { data = JSON.parse(text); } catch(e){ throw new Error(text || 'Server error'); }
+        if (!res.ok) { throw new Error(data.message || 'Server error'); }
 
         if(data.success){
             showSuccess(successMsg3, data.message);

@@ -13,7 +13,8 @@ include_once "../system/utils.php";
 $_SESSION['staff_id']=9;
 // Get branch_id from session (set during login)
 $branch_id = $_SESSION['branch_id'] ?? 1;
-$staff_id = $_SESSION['staff_id'];
+$staff_id = $_SESSION['staff_id'] ?? null;
+$display_name = $_SESSION['user_name'] ?? $_SESSION['username'] ?? 'Waiter';
 
 // Get statistics
 $stats = get_order_stats($branch_id, $staff_id);
@@ -36,7 +37,7 @@ $recent_orders = get_recent_orders($branch_id, 10);
     <div class="container">
         <div class="page-header">
             <h1>Dashboard</h1>
-            <p>Welcome back, <?php echo clean($_SESSION['full_name']); ?>!</p>
+            <p>Welcome back, <?php echo clean($display_name); ?>!</p>
         </div>
         
         <?php flash_message(); ?>

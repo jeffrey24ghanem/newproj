@@ -1,93 +1,90 @@
+<?php
+session_start();
+require_once '../../../system/db.php';
+
+// Only allow this page when explicitly in customer mode
+$mode = $_GET['type'] ?? '';
+if ($mode !== 'customer') {
+    header('Location: register.html');
+    exit();
+}
+
+$error = '';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $name = trim($_POST['name'] ?? '');
+    $email = trim($_POST['email'] ?? '');
+    $password = $_POST['password'] ?? '';
+    $phone = trim($_POST['phone'] ?? '');
+    $dob = $_POST['dob'] ?? '';
+
+    if ($name === '' || $email === '' || $password === '' || $phone === '' || $dob === '') {
+        $error = 'All fields are required.';
+    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $error = 'Please enter a valid email address.';
+    } elseif (strlen($password) < 8) {
+        $error = 'Password must be at least 8 characters long.';
+    } else {
+        // Check for duplicate email
+        $stmt = $con->prepare('SELECT user_id FROM user WHERE email = ? LIMIT 1');
+        $stmt->bind_param('s', $email);
+        $stmt->execute();
+        $stmt->store_result();
+        if ($stmt->num_rows > 0) {
+            $error = 'An account with that email already exists.';
+        }
+        $stmt->close();
+    }
+
+    if ($error === '') {
+        $password_hash = password_hash($password, PASSWORD_DEFAULT);
+
+        $stmt = $con->prepare('INSERT INTO user (name, email, password_hash, phone, dateofbirth, role_type_id) VALUES (?, ?, ?, ?, ?, 1)');
+        $stmt->bind_param('sssss', $name, $email, $password_hash, $phone, $dob);
+
+        if ($stmt->execute()) {
+            $stmt->close();
+            // Redirect customers to login after successful registration
+            header('Location: ../login/login.html');
+            exit();
+        } else {
+            $error = 'Failed to create account. Please try again.';
+        }
+        $stmt->close();
+    }
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Register - Dine Smart</title>
+    <title>Register - Qresto</title>
     <link rel="stylesheet" href="register.css">
-    <Style>
-        .role-selection {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-            margin-bottom: 24px;
-        }
-
-        .role-option {
-            position: relative;
-        }
-
-        .role-option input[type="radio"] {
-            position: absolute;
-            opacity: 0;
-        }
-
-        .role-card {
-            border: 2px solid rgba(219, 142, 66, 0.3);
-            border-radius: 8px;
-            padding: 12px;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            background: rgba(42, 28, 18, 0.5);
-        }
-
-        .role-card:hover {
-            border-color: #db8e42;
-            background: rgba(42, 28, 18, 0.8);
-            box-shadow: 0 0 15px rgba(219, 142, 66, 0.2);
-        }
-
-        .role-option input[type="radio"]:checked + .role-card {
-            border-color: #d97236;
-            background: linear-gradient(135deg, #d97236 0%, #c85a1f 100%);
-            box-shadow: 0 5px 15px rgba(217, 114, 54, 0.3);
-        }
-
-        .role-title {
-            font-weight: 600;
-            font-size: 14px;
-            color: #f5e6d3;
-            letter-spacing: 0.5px;
-        }
-
-        .role-option input[type="radio"]:checked + .role-card .role-title {
-            color: #fff;
-        }
-
-        .form-section-title {
-            font-size: 14px;
-            font-weight: 600;
-            color: #db8e42;
-            margin-bottom: 12px;
-            letter-spacing: 0.5px;
-        }
-
-        @media (max-width: 480px) {
-            .role-selection {
-                grid-template-columns: 1fr;
-            }
-        }
-    </Style>
 </head>
 <body>
     <div class="container">
         <div class="header">
-            <h1>Dine Smart</h1>
-            <p>Register Now</p>
+            <h1>Qresto</h1>
+            <p>Register as Customer</p>
         </div>
 
         <div class="form-container">
-            <form action="signup-customer.php" method="POST" id="registrationForm">
+            <?php if ($error): ?>
+                <div class="error-banner" style="background: rgba(255,0,0,0.15); color: #ff6b6b; padding: 10px; border-radius: 6px; margin-bottom: 12px;">
+                    <?php echo htmlspecialchars($error); ?>
+                </div>
+            <?php endif; ?>
 
+            <form action="register.php?type=customer" method="POST" id="registrationForm">
                 <div class="form-group">
                     <label for="name">Full Name</label>
-                    <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                    <input type="text" id="name" name="name" placeholder="Enter your full name" value="<?php echo htmlspecialchars($_POST['name'] ?? ''); ?>" required>
                 </div>
 
                 <div class="form-group">
                     <label for="email">Email</label>
-                    <input type="email" id="email" name="email" placeholder="your.email@example.com" required>
+                    <input type="email" id="email" name="email" placeholder="your.email@example.com" value="<?php echo htmlspecialchars($_POST['email'] ?? ''); ?>" required>
                 </div>
 
                 <div class="form-group">
@@ -97,17 +94,17 @@
 
                 <div class="form-group">
                     <label for="phone">Phone Number</label>
-                    <input type="tel" id="phone" name="phone" placeholder="+961 0 000 000" required>
+                    <input type="tel" id="phone" name="phone" placeholder="+961 0 000 000" value="<?php echo htmlspecialchars($_POST['phone'] ?? ''); ?>" required>
                 </div>
 
-                 <div class="form-group">
+                <div class="form-group">
                     <label for="dob">Date of Birth</label>
-                    <input type="date" id="dob" name="dob" required>
+                    <input type="date" id="dob" name="dob" value="<?php echo htmlspecialchars($_POST['dob'] ?? ''); ?>" required>
                 </div>
 
                 <button type="submit" class="btn-submit">CREATE ACCOUNT</button>
 
-                <button type="button" class="btn-guest" onclick="window.location.href='menu.php?guest=true'">
+                <button type="button" class="btn-guest" onclick="window.location.href='/customer/home.php?guest=true'">
                     CONTINUE AS A GUEST
                 </button>
 

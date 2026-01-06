@@ -2,13 +2,23 @@
 include_once("../system/auth.php");
 require_owner();
 include_once("../system/owner.php");
-$venue_id=1;
-$revenue=get_total_revenue($venue_id);
-$totalOrders=get_total_orders($venue_id);
-$reservations=get_total_reservations($venue_id);
-$loyalUsers=get_loyal_customer_count($venue_id);
+$context = load_owner_branch_context($_SESSION['user_id']);
 
-$topItems=get_top_items($venue_id,5);
+if (!$context) {
+    die("No venue or branch assigned to this owner.");
+}
+
+$_SESSION['venue_id']  = $context['venue_id'];
+$_SESSION['branch_id'] = $context['branch_id'];
+$_SESSION['branch_name'] = $context['branch_name'];
+$venue_id = $_SESSION['venue_id'];
+$branch_id = $_SESSION['branch_id'];
+$revenue=get_total_revenue($branch_id);
+$totalOrders=get_total_orders($branch_id);
+$reservations=get_total_reservations($branch_id);
+$loyalUsers=get_loyal_customer_count($branch_id);
+
+$topItems=get_top_items($branch_id,5);
 $itemNames=[];
 $itemQtys=[];
 while($row=$topItems->fetch_assoc()){
