@@ -104,9 +104,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 <button type="submit" class="btn-submit">CREATE ACCOUNT</button>
 
-                <button type="button" class="btn-guest" onclick="window.location.href='/customer/home.php?guest=true'">
-                    CONTINUE AS A GUEST
-                </button>
+               
 
                 <div class="divider">
                     <span>or</span>

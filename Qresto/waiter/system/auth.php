@@ -59,7 +59,7 @@ if (!function_exists('require_waiter')) {
     function require_waiter() {
         require_login();
         $role = get_user_rol();
-        if (!in_array($role, ['waiter', 'manager'])) {
+        if (!in_array($role, ['3'])) {
             header("Location: /Qresto/login.php?error=unauthorized");
             exit();
         }
@@ -71,7 +71,7 @@ if (!function_exists('require_kitchen')) {
      * Require kitchen role
      */
     function require_kitchen() {
-        require_login();
+        require_login();    
         $role = get_user_rol();
         if ($role !== 'kitchen') {
             header("Location: /Qresto/login.php?error=unauthorized");

@@ -4,19 +4,286 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Qresto - Smart Restaurant Experience</title>
-    <link rel="stylesheet" href="landing.css">
+    <link rel="stylesheet" href="/assets/css/landing.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
 </head>
 <body>
-    <div class="container">
-        <div class="left-section">Qresto</div>
-        <div class="right-section">
-            <a href="/customer/branches_map.php"><p>Find Restaurants</p></a>
-            <a href="#about"><p>About</p></a>
-            <a href="../Registration/register.html"><p>Register Now</p></a>
-            <a href="../login/login.html"><p>Login</p></a>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="landing.html" class="logo">
+                    <i class="fas fa-utensils"></i>
+                    <span class="logo-text">Qresto</span>
+                    <sup class="logo-badge">PRO</sup>
+                </a>
+            </div>
+            
+            <div class="nav-menu">
+                <a href="/customer/branches_map.php" class="nav-link">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Find Restaurants</span>
+                </a>
+                <a href="#features" class="nav-link">
+                    <i class="fas fa-star"></i>
+                    <span>Features</span>
+                </a>
+                <a href="#how-it-works" class="nav-link">
+                    <i class="fas fa-play-circle"></i>
+                    <span>How It Works</span>
+                </a>
+                <a href="#about" class="nav-link">
+                    <i class="fas fa-info-circle"></i>
+                    <span>About</span>
+                </a>
+                <div class="nav-buttons">
+                    <a href="../Registration/register.html" class="btn btn-outline">
+                        <i class="fas fa-user-plus"></i>
+                        <span>Register Now</span>
+                    </a>
+                    <a href="../login/login.html" class="btn btn-primary">
+                        <i class="fas fa-sign-in-alt"></i>
+                        <span>Login</span>
+                    </a>
+                </div>
+            </div>
+            
+            <button class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </button>
         </div>
-    </div>
+    </nav>
 
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    Smart Dining
+                    <span class="highlight">Experience</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Scan, Order, Pay - All from your phone. No waiting, no hassle.
+                    The future of restaurant dining is here.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#how-it-works" class="btn btn-primary btn-lg">
+                        <i class="fas fa-play"></i>
+                        See How It Works
+                    </a>
+                    <a href="../Registration/register.html" class="btn btn-secondary btn-lg">
+                        <i class="fas fa-rocket"></i>
+                        Get Started Free
+                    </a>
+                </div>
+                
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label">Restaurants</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">50K+</div>
+                        <div class="stat-label">Happy Customers</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">99%</div>
+                        <div class="stat-label">Satisfaction Rate</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hero-image">
+                <div class="phone-mockup">
+                    <div class="phone-screen">
+                        <div class="screen-content">
+                            <div class="qr-scanner-animation">
+                                <div class="qr-line"></div>
+                            </div>
+                            <div class="order-demo">
+                                <h4>Table #12</h4>
+                                <div class="order-item">
+                                    <span>Burger Supreme</span>
+                                    <span>$14.99</span>
+                                </div>
+                                <div class="order-item">
+                                    <span>Fresh Lemonade</span>
+                                    <span>$4.99</span>
+                                </div>
+                                <div class="order-total">
+                                    <span>Total</span>
+                                    <span>$19.98</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="hero-wave">
+            <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" opacity=".25"></path>
+                <path d="M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35,6.36,119.13-6.25C750.77,5,789,0,827.36,0,865.89,0,904.36,5,942.69,10.81c40.74,6.76,82.93,16.08,115.01,33.58,18.84,10.24,35.68,23.09,50.14,37.59,23.43,23.61,41.77,52.2,63.18,77.41,23.37,27.5,48.35,53.27,73.98,77.72,12.66,12.06,27.64,26,43.39,36.72,21.08,14.33,45.32,22.93,69.55,28.52,35.09,8.13,71.31,10.48,107.31,8,34.71-2.37,69.26-10.14,102.81-20.13V0Z" opacity=".5"></path>
+                <path d="M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2 class="section-title">Why Choose Qresto?</h2>
+            <p class="section-subtitle">Revolutionizing the restaurant experience with cutting-edge technology</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-qrcode"></i>
+                    </div>
+                    <h3>QR Code Ordering</h3>
+                    <p>Simply scan the table QR code to access the digital menu and place your order instantly.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Lightning Fast</h3>
+                    <p>Orders go directly to the kitchen. No waiting for waiters. Get your food faster.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <h3>Easy Payments</h3>
+                    <p>Pay directly from your phone. Split bills with friends. Multiple payment options.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Smart Analytics</h3>
+                    <p>Restaurant owners get real-time insights into sales, popular items, and customer preferences.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="how-it-works">
+        <div class="container">
+            <h2 class="section-title">How Qresto Works</h2>
+            <p class="section-subtitle">Three simple steps to transform your dining experience</p>
+            
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Scan QR Code</h3>
+                        <p>Scan the QR code on your table using your phone's camera</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Browse & Order</h3>
+                        <p>View the digital menu, customize your order, and submit instantly</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Enjoy & Pay</h3>
+                        <p>Your order goes to the kitchen. Pay directly from your phone when done</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to Transform Your Restaurant Experience?</h2>
+                <p>Join thousands of restaurants and customers using Qresto today</p>
+                <div class="cta-buttons">
+                    <a href="../Registration/register.html" class="btn btn-primary btn-xl">
+                        <i class="fas fa-user-plus"></i>
+                        Sign Up Free
+                    </a>
+                    <a href="/customer/branches_map.php" class="btn btn-outline-light btn-xl">
+                        <i class="fas fa-store"></i>
+                        Find Restaurants
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <i class="fas fa-utensils"></i>
+                        <span>Qresto</span>
+                    </div>
+                    <p>Transforming restaurant experiences through innovative technology.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>For Customers</h4>
+                    <ul>
+                        <li><a href="/customer/branches_map.php">Find Restaurants</a></li>
+                        <li><a href="#">How It Works</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Contact Support</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>For Restaurants</h4>
+                    <ul>
+                        <li><a href="#">Get Listed</a></li>
+                        <li><a href="#">Pricing</a></li>
+                        <li><a href="#">Dashboard Demo</a></li>
+                        <li><a href="#">Restaurant Support</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Qresto. All rights reserved.</p>
+                <p>Made with <i class="fas fa-heart" style="color: #ff4757;"></i> for food lovers</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- QR Detection Script -->
     <script>
         // QR Detection Script
         function checkForQRParams() {
@@ -25,15 +292,136 @@
             
             for (let param of qrParams) {
                 if (urlParams.has(param)) {
-                    // Redirect to QR entry handler
-                    window.location.href = '../../qr_entry.php' + window.location.search;
+                    // Show QR detection modal
+                    showQRDetectedModal();
                     return;
                 }
             }
         }
+        
+        function showQRDetectedModal() {
+            const modal = document.createElement('div');
+            modal.className = 'qr-modal';
+            modal.innerHTML = `
+                <div class="qr-modal-content">
+                    <div class="qr-modal-header">
+                        <h3><i class="fas fa-qrcode"></i> QR Code Detected!</h3>
+                        <button class="close-modal">&times;</button>
+                    </div>
+                    <div class="qr-modal-body">
+                        <p>We detected a restaurant table QR code. Would you like to proceed to ordering?</p>
+                        <div class="qr-modal-buttons">
+                            <button class="btn btn-primary" id="proceedToOrder">
+                                <i class="fas fa-arrow-right"></i> Yes, Take Me to Order
+                            </button>
+                            <button class="btn btn-secondary" id="stayHere">
+                                Stay on Landing Page
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            
+            // Add styles
+            const style = document.createElement('style');
+            style.textContent = `
+                .qr-modal {
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background: rgba(0,0,0,0.8);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    z-index: 10000;
+                    animation: fadeIn 0.3s;
+                }
+                @keyframes fadeIn {
+                    from { opacity: 0; }
+                    to { opacity: 1; }
+                }
+                .qr-modal-content {
+                    background: white;
+                    border-radius: 15px;
+                    width: 90%;
+                    max-width: 500px;
+                    overflow: hidden;
+                    animation: slideUp 0.3s;
+                }
+                @keyframes slideUp {
+                    from { transform: translateY(50px); opacity: 0; }
+                    to { transform: translateY(0); opacity: 1; }
+                }
+                .qr-modal-header {
+                    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                    color: white;
+                    padding: 20px;
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                }
+                .qr-modal-header h3 {
+                    margin: 0;
+                    font-size: 1.3em;
+                }
+                .close-modal {
+                    background: none;
+                    border: none;
+                    color: white;
+                    font-size: 1.5em;
+                    cursor: pointer;
+                }
+                .qr-modal-body {
+                    padding: 30px;
+                }
+                .qr-modal-buttons {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 15px;
+                    margin-top: 20px;
+                }
+            `;
+            document.head.appendChild(style);
+            
+            // Event listeners
+            modal.querySelector('.close-modal').onclick = () => modal.remove();
+            modal.querySelector('#stayHere').onclick = () => modal.remove();
+            modal.querySelector('#proceedToOrder').onclick = () => {
+                window.location.href = '../../qr_entry.php' + window.location.search;
+            };
+        }
 
         // Check on page load
-        checkForQRParams();
+        document.addEventListener('DOMContentLoaded', checkForQRParams);
+
+        // Mobile menu toggle
+        document.getElementById('navToggle').addEventListener('click', function() {
+            document.querySelector('.nav-menu').classList.toggle('show');
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    document.querySelector('.nav-menu').classList.remove('show');
+                }
+            });
+        });
 
         // Listen for hash changes (for QR apps that use hash)
         window.addEventListener('hashchange', checkForQRParams);

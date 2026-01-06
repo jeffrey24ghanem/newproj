@@ -300,7 +300,7 @@ if ($table_id > 0) {
                 </h1>
             </div>
             <div>
-                <a href="dashboard.php" class="btn btn-secondary">
+                <a href="/waiter/waiter/dashboard.php" class="btn btn-secondary">
                     <i class="fas fa-arrow-left"></i> Dashboard
                 </a>
                 <?php if ($table_id > 0 && $table): ?>

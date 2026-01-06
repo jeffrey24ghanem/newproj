@@ -238,7 +238,7 @@ $reservations = get_reservations_by_venue($branch_id);
             <?php while($res = $reservations->fetch_assoc()): ?>
                 <div class="reservation-card">
                     <div class="res-title">
-                        <?= htmlspecialchars($res['customer_name']); ?>
+                        <?= htmlspecialchars($res['name']); ?>
                     </div>
 
                     <div class="res-info">🪑 Table: <?= $res['table_number']; ?></div>

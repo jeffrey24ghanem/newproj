@@ -26,39 +26,7 @@ function is_waiter($user_id) {
 /**
  * Require waiter authentication
  */
-function require_waiter() {
-    session_start();
-    
-    if (!isset($_SESSION['user_id'])) {
-        header('Location: ../login.php');
-        exit();
-    }
-    
-    $user_id = $_SESSION['user_id'];
-    
-    if (!is_waiter($user_id)) {
-        ?>
-        <!DOCTYPE html>
-        <html>
-        <head>
-            <title>Access Denied</title>
-            <style>
-                body { font-family: Arial, sans-serif; padding: 50px; text-align: center; }
-                .error-box { background: #ffebee; padding: 30px; border-radius: 10px; max-width: 500px; margin: 0 auto; }
-            </style>
-        </head>
-        <body>
-            <div class="error-box">
-                <h2>⛔ Access Denied</h2>
-                <p>Only waiters can access this page.</p>
-                <p><a href="../login.php">Login as Waiter</a> | <a href="../">Go Home</a></p>
-            </div>
-        </body>
-        </html>
-        <?php
-        exit();
-    }
-}
+
 
 /**
  * Get waiter's tables

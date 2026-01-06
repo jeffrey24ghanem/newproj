@@ -21,7 +21,7 @@ function get_user_id() {
  * Get current user role
  */
 function get_user_rol() {
-    return $_SESSION['role'] ?? null;
+    return $_SESSION['role_type_id'] ?? null;
 }
 
 /**

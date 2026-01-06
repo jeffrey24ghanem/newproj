@@ -12,8 +12,9 @@ $con = new mysqli('localhost', 'root', 'Dq1w2e3r4', 'qresto_db');
 $user_id = $_SESSION['user_id'];
 
 // Get user's orders
-$orders_query = "SELECT o.order_id, o.total_amount, o.created_at, o.table_id, os.name as status 
+$orders_query = "SELECT o.order_id, o.total_amount, o.created_at, o.table_id, rt.table_number, os.name as status 
                  FROM `order` o 
+                 join restaurant_table rt on o.table_id = rt.table_id
                  LEFT JOIN order_status os ON o.status_id = os.status_id 
                  WHERE o.user_id = $user_id 
                  ORDER BY o.created_at DESC 
@@ -277,7 +278,7 @@ $orders_result = $con->query($orders_query);
                     
                     <div class="detail-item">
                         <div class="detail-label">Table</div>
-                        <div class="detail-value"><?php echo $order['table_id']; ?></div>
+                        <div class="detail-value"><?php echo $order['table_number']; ?></div>
                     </div>
                 </div>
                 

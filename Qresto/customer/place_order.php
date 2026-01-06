@@ -1,7 +1,5 @@
 <?php
 session_start();
-$_SESSION['branch_id'] = 1;
-$_SESSION['table_id'] = 1;
 if (!isset($_SESSION['user_id']) || !isset($_SESSION['branch_id']) || !isset($_SESSION['table_id'])) {
     header("Location: home.php");
     exit();
@@ -11,10 +9,9 @@ if (empty($_SESSION['cart'])) {
     header("Location: cart.php");
     exit();
 }
-
+    
 // Connect to DB
 $con = new mysqli('localhost', 'root', 'Dq1w2e3r4', 'qresto_db');
-
 $user_id = $_SESSION['user_id'];
 $branch_id = $_SESSION['branch_id'];
 $table_id = $_SESSION['table_id'];

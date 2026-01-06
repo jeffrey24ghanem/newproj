@@ -40,7 +40,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         // Verify password
         if (password_verify($password, $user['password_hash'])) {
             // Set session variables
-            $_SESSION['user_id'] = $user['user_id'];
+             $_SESSION['user_id'] = intval($user['user_id']);
             $_SESSION['user_name'] = $user['name'];
             $_SESSION['user_email'] = $user['email'];
             $_SESSION['role_type_id'] = $user['role_type_id'];

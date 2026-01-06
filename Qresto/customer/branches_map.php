@@ -1,5 +1,17 @@
 <?php
 session_start();
+if(isset($_POST['table_id'])){
+    require_once '../system/db.php';
+    $sql="SELECT table_number,venue_id FROM restaurant_table WHERE table_id=".$_POST['table_id'];
+    $result=$con->query($sql);
+    if($result && $result->num_rows>0){
+        $row=$result->fetch_assoc();
+        $_SESSION['table_number']=$row['table_number'];
+        $_SESSION['branch_id']=$row['venue_id'];
+    }
+    header('Location: /customer/home.php?table_number='.$_SESSION['table_number'].'&table_id='.$_POST['table_id'].'&reservation_time='.$_POST['reservation_time']);
+}
+
 require_once '../system/db.php';
 
 // Require login
@@ -35,7 +47,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $tableStmt = $con->prepare("SELECT table_id FROM restaurant_table WHERE table_id = ? AND venue_id = ?");
         $tableStmt->bind_param('ii', $tableId, $branchId);
         $tableStmt->execute();
-        $tableRes = $tableStmt->get_result();
+        $tableRes = $tableStmt->get_result(); 
         if ($tableRes->num_rows === 0) {
             $error = 'Invalid table selection for this branch.';
         } else {
@@ -89,8 +101,9 @@ if ($res) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Find a Branch - Qresto</title>
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="/assets/dist/leaflet.css">
     <style>
+        /* Your existing CSS kept exactly as is */
         :root {
             --primary: #1d4ed8;
             --primary-dark: #1e3a8a;
@@ -111,18 +124,8 @@ if ($res) {
         .flash.success { background: rgba(34,197,94,0.12); color: #166534; border:1px solid rgba(34,197,94,0.25);}
         .layout { display: grid; grid-template-columns: 2fr 1fr; gap: 18px; align-items: start; }
         #map { height: 600px; border-radius: 14px; border: 1px solid var(--border); box-shadow:0 18px 40px rgba(0,0,0,0.08); }
-        .panel {
-            background: #fff;
-            border: 1px solid #e5e7eb;
-            border-radius: 16px;
-            padding: 0;
-            box-shadow: 0 18px 40px rgba(0,0,0,0.08);
-            overflow: hidden;
-        }
-        .branch-hero {
-            background: var(--panel-bg);
-            padding: 16px;
-        }
+        .panel { background: #fff; border: 1px solid #e5e7eb; border-radius: 16px; padding: 0; box-shadow: 0 18px 40px rgba(0,0,0,0.08); overflow: hidden; }
+        .branch-hero { background: var(--panel-bg); padding: 16px; }
         .branch-hero h3 { margin:0; font-size:18px; color:#0f172a; }
         .branch-hero .meta { color:#0f172a; font-size:14px; margin-top:4px; }
         .branch-hero .stats { color:#0f172a; font-size:14px; margin-top:6px; }
@@ -171,7 +174,7 @@ if ($res) {
                 </div>
                 <div class="reserve-card">
                     <h3>Reserve</h3>
-                    <form method="POST" id="reserveForm">
+                    <form  method="POST" id="reserveForm">
                         <input type="hidden" name="branch_id" id="branch_id" value="">
                         <input type="hidden" name="table_id" id="table_id" value="">
                         <label for="reservation_time">Date &amp; Time</label>
@@ -191,7 +194,7 @@ if ($res) {
         </div>
     </div>
 
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="/assets/dist/leaflet.js"></script>
     <script>
         const branches = <?php echo json_encode($branches); ?>;
         const map = L.map('map').setView([33.8938, 35.5018], 12);
@@ -199,29 +202,27 @@ if ($res) {
         let selectedMarker = null;
         let selectedTableId = null;
         let selectedBranch = null;
+        const markers = [];
 
-        function selectBranch(id, lat, lng) {
-             console.log("Selected branch_id:", id); // <-- Add this
+        function selectBranch(id) {
+            const branch = branches.find(b => String(b.branch_id) === String(id));
+            if (!branch) return;
+
             document.getElementById('branch_id').value = id;
-            if (!selectedMarker) {
-                selectedMarker = L.marker([lat, lng]).addTo(map);
-            } else {
-                selectedMarker.setLatLng([lat, lng]);
-            }
-            map.setView([lat, lng], 14);
+            selectedBranch = branch;
             selectedTableId = null;
             document.getElementById('table_id').value = '';
             renderTablesMessage('Select date & time to see availability.');
             document.getElementById('reserveBtn').disabled = true;
-            selectedBranch = branches.find(b => String(b.branch_id) === String(id));
             updateHero();
-            fetchTables();
-        }
 
-        function renderTablesMessage(msg) {
-            const msgEl = document.getElementById('tablesMessage');
-            msgEl.style.display = msg ? 'block' : 'none';
-            msgEl.textContent = msg || '';
+            // Highlight selected marker
+            markers.forEach(m => m.setIcon(defaultIcon));
+            if (selectedMarker) selectedMarker.setIcon(defaultIcon);
+            selectedMarker = markers.find(m => m.branch_id == id);
+            if (selectedMarker) selectedMarker.setIcon(selectedIcon);
+
+            fetchTables();
         }
 
         function updateHero() {
@@ -239,24 +240,21 @@ if ($res) {
             }
             nameEl.textContent = selectedBranch.name || 'Branch';
             cityEl.textContent = selectedBranch.city_name || '';
-            phoneEl.textContent = selectedBranch.contact_phone ? selectedBranch.contact_phone : '';
+            phoneEl.textContent = selectedBranch.contact_phone || '';
             tablesEl.textContent = selectedBranch.number_of_tables ? `Tables: ${selectedBranch.number_of_tables}` : '';
         }
 
+        const defaultIcon = L.icon({ iconUrl: '/assets/dist/images/marker-icon.png', iconSize: [25, 41], iconAnchor: [12, 41] });
+        const selectedIcon = L.icon({ iconUrl: '/assets/dist/images/marker-icon.png', iconSize: [30, 46], iconAnchor: [15, 46] });
+
+        // Add all branch markers
         branches.forEach(b => {
             if (!b.latitude || !b.longitude) return;
-            const marker = L.marker([b.latitude, b.longitude]).addTo(map);
+            const marker = L.marker([b.latitude, b.longitude], { icon: defaultIcon }).addTo(map);
             marker.bindPopup(`<strong>${b.name}</strong><br>${b.city_name || ''}`);
-            marker.on('click', () => selectBranch(b.branch_id, b.latitude, b.longitude));
-        });
-
-        document.querySelectorAll('.branch-item').forEach(item => {
-            item.addEventListener('click', () => {
-                const id = item.dataset.id;
-                const lat = parseFloat(item.dataset.lat);
-                const lng = parseFloat(item.dataset.lng);
-                selectBranch(id, lat, lng);
-            });
+            marker.branch_id = b.branch_id;
+            marker.on('click', () => selectBranch(b.branch_id));
+            markers.push(marker);
         });
 
         async function fetchTables() {
@@ -304,7 +302,6 @@ if ($res) {
                 }).join('');
                 renderTablesMessage(hasAvailable ? '' : 'No tables available at this time.');
 
-                // Bind click handlers
                 document.querySelectorAll('.table-card').forEach(card => {
                     const available = card.dataset.available === 'true';
                     if (!available) return;
@@ -323,6 +320,12 @@ if ($res) {
             }
         }
 
+        function renderTablesMessage(msg) {
+            const msgEl = document.getElementById('tablesMessage');
+            msgEl.style.display = msg ? 'block' : 'none';
+            msgEl.textContent = msg || '';
+        }
+
         function toggleReserveButton() {
             const dt = document.getElementById('reservation_time').value;
             const tableId = document.getElementById('table_id').value;
@@ -331,14 +334,10 @@ if ($res) {
 
         document.getElementById('reservation_time').addEventListener('change', fetchTables);
 
-        // Auto-select first branch if available
-        if (branches.length > 0) {
-            const b = branches[0];
-            selectBranch(b.branch_id, parseFloat(b.latitude), parseFloat(b.longitude));
-        }
-    </script>
-</body>
-</html>
+        // // Auto-select first branch visually
+        // if (branches.length > 0) {
+        //     selectBranch(branches[0].branch_id);
+        // }
     </script>
 </body>
 </html>

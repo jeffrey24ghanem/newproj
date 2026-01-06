@@ -15,7 +15,7 @@
             <span class="user-role badge badge-<?php echo $_SESSION['role'] ?? 'waiter'; ?>">
                 <?php echo ucfirst($_SESSION['role'] ?? 'Waiter'); ?>
             </span>
-            <a href="/Qresto/logout.php" class="btn btn-sm btn-danger">Logout</a>
+            <a href="/access/landing-page/login/logout.php" class="btn btn-sm btn-danger">Logout</a>
         </div>
     </div>
 </header>

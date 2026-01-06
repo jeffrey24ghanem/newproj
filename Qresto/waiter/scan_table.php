@@ -249,7 +249,7 @@ $tables_result = mysqli_query($con, $tables_query);
         <!-- Header -->
         <div class="header">
             <h1><i class="fas fa-qrcode"></i> Scan Table QR Code</h1>
-            <a href="dashboard.php" class="back-btn">
+            <a href="/waiter/waiter/dashboard.php" class="back-btn">
                 <i class="fas fa-arrow-left"></i> Back to Dashboard
             </a>
         </div>
@@ -318,39 +318,7 @@ $tables_result = mysqli_query($con, $tables_query);
         </div>
 
         <!-- Available Tables -->
-        <div class="manual-entry">
-            <h2><i class="fas fa-list"></i> Available Tables</h2>
-            <p>Select a table directly from the list below</p>
-            
-            <?php
-            // Reset pointer
-            mysqli_data_seek($tables_result, 0);
-            ?>
-            
-            <div class="tables-grid">
-                <?php while($table = mysqli_fetch_assoc($tables_result)): ?>
-                <div class="table-card">
-                    <h3>Table <?php echo htmlspecialchars($table['table_number']); ?></h3>
-                    <div class="table-info">
-                        <p><i class="fas fa-store"></i> <?php echo htmlspecialchars($table['branch_name']); ?></p>
-                        <p><i class="fas fa-users"></i> Capacity: <?php echo $table['capacity']; ?> persons</p>
-                        <p><i class="fas fa-map-marker-alt"></i> <?php echo htmlspecialchars($table['location_description'] ?? 'Main area'); ?></p>
-                    </div>
-                    
-                   
-                    
-                    <div class="table-actions">
-                        <a href="table_orders.php?table_id=<?php echo $table['table_id']; ?>" class="btn btn-sm">
-                            <i class="fas fa-eye"></i> View Orders
-                        </a>
-                        <a href="table_orders.php?table_id=<?php echo $table['table_id']; ?>&action=new" class="btn btn-sm btn-success">
-                            <i class="fas fa-plus"></i> New Order
-                        </a>
-                    </div>
-                </div>
-                <?php endwhile; ?>
-            </div>
-        </div>
+    
     </div>
 </body>
 </html>

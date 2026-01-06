@@ -1,16 +1,17 @@
 <?php
-session_start();
-
+session_start();  
 // Set default session data for testing
-if (!isset($_SESSION['user_id'])) {
-    $_SESSION['user_id'] = 1;
-    $_SESSION['user_name'] = 'John Customer';
-    $_SESSION['role'] = 'customer';
-    $_SESSION['table_id'] = 1;
-    $_SESSION['table_number'] = 'T-05';
-    $_SESSION['branch_id'] = 1;
-}
-
+// if (!isset($_SESSION['user_id'])) {
+//     $_SESSION['user_id'] = 1;
+//     $_SESSION['user_name'] = 'John Customer';
+//     $_SESSION['role'] = 'customer';
+//     $_SESSION['table_id'] = 1;
+//     $_SESSION['table_number'] = 'T-05';
+//     $_SESSION['branch_id'] = 1;
+// }
+if(!isset($_SESSION['table_id']) && isset($_GET['table_id'])){
+$_SESSION['table_id'] = $_GET['table_id']; 
+}// Ensure table_id is set for testing
 // Connect to DB
 $con = new mysqli('localhost', 'root', 'Dq1w2e3r4', 'qresto_db');
 ?>
@@ -251,11 +252,12 @@ $con = new mysqli('localhost', 'root', 'Dq1w2e3r4', 'qresto_db');
             $total_spent = 0;
             $loyalty_points = 0;
             $reservations = 0;
-            
+                $user_id = intval($user_id);
             if ($con && !$con->connect_error) {
                 // Check if 'order' table exists
                 $table_check = $con->query("SHOW TABLES LIKE 'order'");
                 if ($table_check->num_rows > 0) {
+                      
                     // Get active orders from 'order' table
                     $order_query = "SELECT COUNT(*) as count FROM `order` WHERE user_id = $user_id AND status_id != 4"; // status_id 4 = served
                     $result = $con->query($order_query);

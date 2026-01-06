@@ -1,6 +1,5 @@
 <?php
 session_start();
-$_SESSION['branch_id'] = 1;
 // Check if user has dining session
 if (!isset($_SESSION['user_id']) || !isset($_SESSION['branch_id'])) {
     header("Location: home.php");

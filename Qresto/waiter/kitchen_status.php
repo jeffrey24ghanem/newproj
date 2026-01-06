@@ -7,9 +7,11 @@
  * Allows waiters to see when orders are ready for pickup
  */
 
-include_once "../system/auth.php";
+session_start();
+
+include_once "../waiter/system/auth.php";
 require_waiter();
-include_once "../system/waiter.php";
+include_once "../waiter/system/waiter.php";
 include_once "../system/utils.php";
 
 $branch_id = $_SESSION['branch_id'] ?? 1;

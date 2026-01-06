@@ -11,15 +11,13 @@ $con = new mysqli('localhost', 'root', 'Dq1w2e3r4', 'qresto_db');
 
 $user_id = $_SESSION['user_id'];
 $table_id = $_SESSION['table_id'] ?? 1;
+
 // Handle payment action
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['pay_bill']) && isset($_POST['order_id'])) {
     $order_id_to_pay = intval($_POST['order_id']);
     
     // Update order status to 'paid'
     $con->query("UPDATE `order` SET status_id = (SELECT status_id FROM order_status WHERE name='paid' LIMIT 1) WHERE order_id=$order_id_to_pay");
-
-    // Optionally clear table session
-    unset($_SESSION['table_id']);
 
     // Return JSON response for AJAX
     echo json_encode(['success' => true]);
@@ -68,9 +66,10 @@ if ($bill_result->num_rows > 0) {
                                 FROM loyalty_rules 
                                 WHERE venue_id=? AND is_active=1 
                                 ORDER BY created_at DESC LIMIT 1");
-    $rule_stmt->bind_param("i", $_SESSION['venue_id']);
+    $rule_stmt->bind_param("i", $_SESSION['branch_id']);
     $rule_stmt->execute();
     $rule_result = $rule_stmt->get_result();
+   
 
     if($rule_result->num_rows > 0){
         $rule = $rule_result->fetch_assoc();
@@ -83,7 +82,7 @@ if ($bill_result->num_rows > 0) {
         $lp_check = $con->query("SELECT id, points_earned, points_redeemed 
                                  FROM loyalty_points 
                                  WHERE customer_id=$user_id 
-                                 AND venue_id={$_SESSION['venue_id']} LIMIT 1");
+                                 AND venue_id={$_SESSION['branch_id']} LIMIT 1");
         if($lp_check->num_rows > 0){
             $lp = $lp_check->fetch_assoc();
             $new_points = $lp['points_earned'] + $loyalty_points;
@@ -92,7 +91,7 @@ if ($bill_result->num_rows > 0) {
                          WHERE id={$lp['id']}");
         } else {
             $con->query("INSERT INTO loyalty_points (customer_id, venue_id, points_earned, points_redeemed) 
-                         VALUES ($user_id, {$_SESSION['venue_id']}, $loyalty_points, 0)");
+                         VALUES ($user_id, {$_SESSION['branch_id']}, $loyalty_points, 0)");
         }
     }
     $rule_stmt->close();

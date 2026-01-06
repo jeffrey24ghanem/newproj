@@ -46,7 +46,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $cart_total = 0;
 $cart_count = 0;
 $tax_rate = 0.10; // 10% tax
-$service_fee = 2.00;
+$service_fee = $cart_total * 0.05; // 5% service fee
 
 foreach ($_SESSION['cart'] as $item) {
     $cart_total += $item['price'] * $item['quantity'];

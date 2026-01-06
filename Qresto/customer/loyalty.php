@@ -5,8 +5,8 @@ if (!isset($_SESSION['user_id'])) {
     header("Location: home.php");
     exit();
 }
-$_SESSION['venue_id'] = 1;
-$venue_id = $_SESSION['venue_id'];
+// $venue_id = $_SESSION['venue_id'];
+$branch_id = $_SESSION['branch_id'];
 $user_id = $_SESSION['user_id'];
 
 // Connect to DB
@@ -16,16 +16,16 @@ $con = new mysqli('localhost', 'root', 'Dq1w2e3r4', 'qresto_db');
 $points_per_dollar = 1.0;
 $min_redeem_points = 100;
 $rule_stmt = $con->prepare("SELECT points_per_dollar, min_redeem_points FROM loyalty_rules WHERE venue_id=? AND is_active=1 LIMIT 1");
-$rule_stmt->bind_param("i", $venue_id);
+$rule_stmt->bind_param("i", $branch_id);
 $rule_stmt->execute();
 $rule = $rule_stmt->get_result()->fetch_assoc();
+
 if ($rule) {
     $points_per_dollar = (float)$rule['points_per_dollar'];
     $min_redeem_points = (int)$rule['min_redeem_points'];
 }
-
 // Get user's earned & redeemed points
-$points_row = $con->query("SELECT points_earned, points_redeemed FROM loyalty_points WHERE customer_id=$user_id AND venue_id=$venue_id")->fetch_assoc();
+$points_row = $con->query("SELECT points_earned, points_redeemed FROM loyalty_points WHERE customer_id=$user_id AND venue_id=$branch_id")->fetch_assoc();
 $earned_points = $points_row['points_earned'] ?? 0;
 $redeemed_points = $points_row['points_redeemed'] ?? 0;
 $current_points = $earned_points - $redeemed_points;

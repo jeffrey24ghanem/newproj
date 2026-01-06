@@ -8,7 +8,7 @@
  */
 
 include_once "../system/auth.php";
-require_waiter();
+    // require_waiter();
 include_once "../system/waiter.php";
 include_once "../system/utils.php";
 

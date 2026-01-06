@@ -152,7 +152,7 @@ if (!in_array($user_role, $allowed_roles)) {
         <h1>👨‍🍳 Kitchen Display System</h1>
         <div class="user-info">
             Logged in as: <strong><?php echo htmlspecialchars($user_role); ?></strong>
-            | <a href="/waiter/dashboard.php" style="color: #00b4d8;">Waiter Dashboard</a>
+            | <a href="/waiter/waiter/dashboard.php" style="color: #00b4d8;">Waiter Dashboard</a>
             | <a href="/access/landing-page/login/logout.php" style="color: #ef476f;">Logout</a>
         </div>
     </div>
@@ -278,7 +278,7 @@ if (!in_array($user_role, $allowed_roles)) {
     
     <div style="margin-top: 30px; text-align: center; color: #90e0ef; font-size: 0.9em;">
         <p>Kitchen Display System | Auto-refreshes every 30 seconds</p>
-        <p><a href="../waiter/dashboard.php" style="color: #00b4d8;">← Back to Waiter Dashboard</a></p>
+        <p><a href="/waiter/waiter/dashboard.php" style="color: #00b4d8;">← Back to Waiter Dashboard</a></p>
     </div>
     
     <script>

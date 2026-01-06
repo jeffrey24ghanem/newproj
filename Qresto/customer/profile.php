@@ -495,7 +495,7 @@ $stats = $stats_result->fetch_assoc();
                             <div style="font-size: 14px; color: var(--gray);">Automatically add 15% tip to bills</div>
                         </div>
                         <label class="toggle-switch">
-                            <input type="checkbox">
+                            <input type="checkbox" checked>
                             <span class="slider"></span>
                         </label>
                     </div>
@@ -506,7 +506,7 @@ $stats = $stats_result->fetch_assoc();
                             <div style="font-size: 14px; color: var(--gray);">Show vegetarian options first</div>
                         </div>
                         <label class="toggle-switch">
-                            <input type="checkbox" checked>
+                            <input type="checkbox" >
                             <span class="slider"></span>
                         </label>
                     </div>
@@ -521,10 +521,9 @@ $stats = $stats_result->fetch_assoc();
                 <span>Back to Home</span>
             </a>
             
-            <a class="action-btn btn-primary" onclick="changePassword()">
+            <a class="action-btn btn-primary" href="/access/landing-page/forgotPass/forgot-pass.html">
                 <span>🔒</span>
                 <span>Change Password</span>
-            </button>
             </a>
             <button class="action-btn btn-outline" onclick="updatePaymentMethods()">
                 <span>💳</span>

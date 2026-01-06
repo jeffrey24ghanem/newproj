@@ -14,7 +14,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     session_regenerate_id(true);
 
     // Redirect to login page
-    header("Location: login.html");
+    header("Location: /access/landing-page/landing/landing.html");
     exit;
 }
 ?>

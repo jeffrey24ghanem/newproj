@@ -7,25 +7,25 @@ $current_page = basename($_SERVER['PHP_SELF']);
 <nav class="nav">
     <ul class="nav-links">
         <li>
-            <a href="/Qresto/waiter/dashboard.php" 
+            <a href="/waiter/dashboard.php" 
                class="<?php echo $current_page === 'dashboard.php' ? 'active' : ''; ?>">
                 📊 Dashboard
             </a>
         </li>
         <li>
-            <a href="/Qresto/waiter/scan_table.php" 
+            <a href="/waiter/scan_table.php" 
                class="<?php echo $current_page === 'scan_table.php' ? 'active' : ''; ?>">
                 📱 Scan Table
             </a>
         </li>
         <li>
-            <a href="/Qresto/waiter/table_orders.php" 
+            <a href="/waiter/table_orders.php" 
                class="<?php echo $current_page === 'table_orders.php' ? 'active' : ''; ?>">
                 📋 Table Orders
             </a>
         </li>
         <li>
-            <a href="/Qresto/waiter/kitchen_status.php" 
+            <a href="/waiter/kitchen/tickets.php" 
                class="<?php echo $current_page === 'kitchen_status.php' ? 'active' : ''; ?>">
                 🍳 Kitchen Status
             </a>

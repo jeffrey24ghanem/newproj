@@ -5,12 +5,11 @@
  * Entry point for waiter system
  * Shows statistics and recent orders
  */
-
+session_start();   
 include_once "../system/auth.php";
-//require_waiter();
+require_waiter();
 include_once "../system/waiter.php";
 include_once "../system/utils.php";
-$_SESSION['staff_id']=9;
 // Get branch_id from session (set during login)
 $branch_id = $_SESSION['branch_id'] ?? 1;
 $staff_id = $_SESSION['staff_id'] ?? null;
@@ -56,11 +55,7 @@ $recent_orders = get_recent_orders($branch_id, 10);
                 <div class="stat-label">Active Orders</div>
             </div>
             
-            <div class="stat-card stat-mine">
-                <div class="stat-icon">👤</div>
-                <div class="stat-value"><?php echo $stats['my_orders']; ?></div>
-                <div class="stat-label">My Orders Today</div>
-            </div>
+        
         </div>
         
         <!-- Quick Actions -->
@@ -70,12 +65,10 @@ $recent_orders = get_recent_orders($branch_id, 10);
             </div>
             <div class="card-body">
                 <div class="quick-actions">
-                    <a href="scan_table.php" class="btn btn-primary btn-lg">
+                    <a href="/waiter/scan_table.php" class="btn btn-primary btn-lg">
                         📱 Scan Table QR
                     </a>
-                    <a href="table_orders.php" class="btn btn-success btn-lg">
-                        📋 View All Tables
-                    </a>
+               
                     <a href="../kitchen/tickets.php" class="btn btn-warning btn-lg">
                         🍳 Kitchen Display
                     </a>
@@ -99,20 +92,18 @@ $recent_orders = get_recent_orders($branch_id, 10);
                                     <th>Order #</th>
                                     <th>Table</th>
                                     <th>Customer</th>
-                                    <th>Waiter</th>
                                     <th>Status</th>
                                     <th>Total</th>
                                     <th>Time</th>
-                                    <th>Actions</th>
+                                
                                 </tr>
                             </thead>
                             <tbody>
                                 <?php while ($order = $recent_orders->fetch_assoc()): ?>
                                     <tr>
                                         <td><strong>#<?php echo $order['order_id']; ?></strong></td>
-                                        <td><?php echo clean($order['table_code'] ?? 'N/A'); ?></td>
+                                        <td><?php echo clean($order['table_number'] ?? 'N/A'); ?></td>
                                         <td><?php echo clean($order['customer_name'] ?: 'Walk-in'); ?></td>
-                                        <td><?php echo clean($order['waiter_name'] ?: 'N/A'); ?></td>
                                         <td>
                                             <span class="badge badge-<?php echo $order['order_status']; ?>">
                                                 <?php echo ucfirst($order['order_status']); ?>
@@ -120,10 +111,7 @@ $recent_orders = get_recent_orders($branch_id, 10);
                                         </td>
                                         <td>$<?php echo number_format($order['total_amount'], 2); ?></td>
                                         <td><?php echo date('H:i', strtotime($order['created_at'])); ?></td>
-                                        <td>
-                                            <a href="order_details.php?id=<?php echo $order['order_id']; ?>" 
-                                               class="btn btn-sm btn-primary">View</a>
-                                        </td>
+
                                     </tr>
                                 <?php endwhile; ?>
                             </tbody>
@@ -134,6 +122,6 @@ $recent_orders = get_recent_orders($branch_id, 10);
         </div>
     </div>
     
-    <script src="../assets/js/waiter.js"></script>
+    <script src="/assets/js/waiter.js"></script>
 </body>
 </html>
