@@ -184,13 +184,13 @@ function get_order_stats($branch_id, $staff_id = null) {
     // Active orders
     $stmt = $con->prepare("
         SELECT COUNT(*) as count FROM `ORDER` o
-        JOIN ORDER_STATUS os ON o.status_id = os.status_id
-        WHERE o.branch_id = ? AND os.name NOT IN ('served', 'cancelled')
+        JOIN ORDER_STATUS os
+        WHERE o.branch_id = ? AND os.name NOT IN ('paid')
     ");
     $stmt->bind_param("i", $branch_id);
     $stmt->execute();
     $stats['active'] = $stmt->get_result()->fetch_assoc()['count'];
-    
+  
     // My orders today (if staff_id provided)
     if ($staff_id) {
         $stmt = $con->prepare("
@@ -432,11 +432,7 @@ function get_ticket_stats($branch_id) {
     $stats = ['new' => 0, 'preparing' => 0, 'ready' => 0, 'total' => 0];
     
     $stmt = $con->prepare("
-        SELECT kt.ticket_status, COUNT(*) as count 
-        FROM KITCHEN_TICKET kt
-        JOIN VENUE_TABLE vt ON kt.table_id = vt.table_id
-        WHERE vt.branch_id = ? AND kt.ticket_status != 'served'
-        GROUP BY kt.ticket_status
+       
     ");
     $stmt->bind_param("i", $branch_id);
     $stmt->execute();

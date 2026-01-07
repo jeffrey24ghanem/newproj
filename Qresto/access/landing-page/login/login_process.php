@@ -62,24 +62,32 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             // Check staff role
            $staff_role = null;
 $staff_branch_id = null;
+if (in_array((int)$user['role_type_id'], [3, 4])) {
 
-if (in_array($user['role_type_id'], [3, 4])) { // waiter or admin
     $staff_stmt = $con->prepare(
-        "SELECT role, branch_id FROM staff WHERE staff_id = ? LIMIT 1"
+        "SELECT *
+         FROM staff
+         WHERE email = ?
+         AND status = 'active'
+         LIMIT 1"
     );
-    $staff_stmt->bind_param('i', $user['user_id']);
+
+    $staff_stmt->bind_param('s', $user['email']);
     $staff_stmt->execute();
 
     $staff_res = $staff_stmt->get_result();
+
     if ($staff_res && $staff_res->num_rows === 1) {
         $staff_row = $staff_res->fetch_assoc();
-        $staff_role = $staff_row['role'] ?? null;
-        $staff_branch_id = $staff_row['branch_id'] ?? null;
+        $staff_role = $staff_row['role'];
+        $staff_branch_id = (int)$staff_row['branch_id'];
+        $staff_id = (int)$staff_row['staff_id'];
+        $_SESSION['staff_id'] = $staff_id;
     }
 
     $staff_stmt->close();
 }
-          
+
             if ($staff_role === 'waiter') {
                 if ($staff_branch_id) {
                     $_SESSION['branch_id'] = $staff_branch_id;
