@@ -113,6 +113,33 @@ $stmt = $db->prepare("
 ");
 $stmt->execute([$save['save_id']]);
 $history = $stmt->fetchAll();
+
+// Handle Search
+$search_results = [];
+if (isset($_GET['search_query']) || isset($_GET['search_pos'])) {
+    $s_query = sanitize($_GET['search_query'] ?? '');
+    $s_pos = sanitize($_GET['search_pos'] ?? '');
+    
+    // Global Search (ignore save_id for inactive/imported players to ensure they are found)
+    $sql = "SELECT * FROM players WHERE is_active = 0";
+    $params = []; // No save_id param needed for global pool
+    
+    if ($s_query) {
+        $sql .= " AND player_name LIKE ?";
+        $params[] = "%$s_query%";
+    }
+    if ($s_pos) {
+        $sql .= " AND position = ?";
+        $params[] = $s_pos;
+    }
+    
+    // Group by name to avoid duplicates if multiple saves have imports
+    $sql .= " GROUP BY player_name ORDER BY overall_rating DESC LIMIT 50";
+    
+    $stmt = $db->prepare($sql);
+    $stmt->execute($params);
+    $search_results = $stmt->fetchAll();
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -225,6 +252,80 @@ $history = $stmt->fetchAll();
                     <div class="stat-value" style="font-size: 1.1rem; color: var(--primary-light);">PROSPEROUS</div>
                     <div class="stat-change" style="font-size: 0.7rem;">TRANSFER BUDGET OPTIMAL</div>
                 </div>
+            </div>
+
+            <!-- Search Section -->
+            <div class="glass-panel" style="padding: 24px; margin-bottom: 32px;">
+                <form method="GET" class="flex-between" style="gap: 16px; align-items: flex-end;">
+                    <div class="form-group" style="flex: 1; margin:0;">
+                         <label class="form-label">Search Database</label>
+                        <input type="text" name="search_query" class="form-input" placeholder="Player name..." value="<?= htmlspecialchars($_GET['search_query'] ?? '') ?>">
+                    </div>
+                    <div class="form-group" style="width: 150px; margin:0;">
+                        <label class="form-label">Position</label>
+                        <select name="search_pos" class="form-select">
+                            <option value="">Any</option>
+                            <option value="GK" <?= ($_GET['search_pos']??'')=='GK'?'selected':'' ?>>GK</option>
+                            <option value="CB" <?= ($_GET['search_pos']??'')=='CB'?'selected':'' ?>>CB</option>
+                            <option value="CDM" <?= ($_GET['search_pos']??'')=='CDM'?'selected':'' ?>>CDM</option>
+                            <option value="CM" <?= ($_GET['search_pos']??'')=='CM'?'selected':'' ?>>CM</option>
+                            <option value="CAM" <?= ($_GET['search_pos']??'')=='CAM'?'selected':'' ?>>CAM</option>
+                            <option value="ST" <?= ($_GET['search_pos']??'')=='ST'?'selected':'' ?>>ST</option>
+                            <option value="LW" <?= ($_GET['search_pos']??'')=='LW'?'selected':'' ?>>LW</option>
+                            <option value="RW" <?= ($_GET['search_pos']??'')=='RW'?'selected':'' ?>>RW</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="height: 48px;">Search</button>
+                    <a href="transfers.php" class="btn btn-secondary" style="height: 48px; line-height: 48px;">Clear</a>
+                </form>
+
+                <?php if (!empty($search_results)): ?>
+                    <div class="table-container mt-4">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Pos</th>
+                                    <th>Age</th>
+                                    <th>OVR</th>
+                                    <th>POT</th>
+                                    <th>Value</th>
+                                    <th>Wage</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php foreach ($search_results as $p): ?>
+                                    <tr>
+                                        <td><strong><?= htmlspecialchars($p['player_name']) ?></strong></td>
+                                        <td><span class="badge badge-rotation"><?= $p['position'] ?></span></td>
+                                        <td><?= $p['age'] ?></td>
+                                        <td style="font-weight:bold; color: var(--secondary-color);"><?= $p['overall_rating'] ?></td>
+                                        <td style="color: #a78bfa;"><?= $p['potential_rating'] ?></td>
+                                        <td><?= $p['market_value'] ?></td>
+                                        <td><?= $p['wage'] ?></td>
+                                        <td>
+                                            <form method="POST">
+                                                <input type="hidden" name="action" value="add_target">
+                                                <input type="hidden" name="player_name" value="<?= htmlspecialchars($p['player_name']) ?>">
+                                                <input type="hidden" name="position" value="<?= $p['position'] ?>">
+                                                <input type="hidden" name="age" value="<?= $p['age'] ?>">
+                                                <input type="hidden" name="overall" value="<?= $p['overall_rating'] ?>">
+                                                <input type="hidden" name="potential" value="<?= $p['potential_rating'] ?>">
+                                                <input type="hidden" name="value" value="<?= parseCurrency($p['market_value']) ?>">
+                                                <input type="hidden" name="priority" value="medium">
+                                                <input type="hidden" name="notes" value="Scouted via database search.">
+                                                <button type="submit" class="btn btn-primary" style="padding: 6px 12px; font-size: 0.8rem;">Shortlist</button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                <?php endforeach; ?>
+                            </tbody>
+                        </table>
+                    </div>
+                <?php elseif (isset($_GET['search_query'])): ?>
+                    <p class="mt-4 text-center" style="color: var(--text-muted);">No players found matching criteria.</p>
+                <?php endif; ?>
             </div>
 
             <h2 class="mb-3">Scouting Shortlist</h2>

@@ -58,40 +58,43 @@ $secondary_color = $save['secondary_color'];
                 <div class="stat-card animate-fade-in">
                     <div class="flex-between mb-4">
                         <h3 class="stat-label">Next Encounter</h3>
-                        <span class="badge" style="background: rgba(124, 58, 237, 0.1); color: var(--primary-light);">Intelligence Hub</span>
+                        <a href="live_match.php" class="badge badge-soft-primary" style="text-decoration: none; display: flex; align-items: center; gap: 6px;">
+                            <span style="width: 8px; height: 8px; background: var(--danger); border-radius: 50%; display: inline-block; box-shadow: 0 0 10px var(--danger);"></span>
+                            GO LIVE
+                        </a>
                     </div>
                     <?php if ($next_match): ?>
                         <div class="flex-between" style="padding: 20px 0;">
                             <div class="text-center">
-                                <div style="font-size: 2.5rem; margin-bottom: 12px; filter: drop-shadow(0 0 10px rgba(255,255,255,0.1));">🛡️</div>
-                                <div style="font-weight: 800; font-size: 1.1rem;"><?= htmlspecialchars($save['club_name']) ?></div>
+                                <div class="match-hero-icon">🛡️</div>
+                                <div class="font-bold" style="font-size: 1.1rem;"><?= htmlspecialchars($save['club_name']) ?></div>
                             </div>
                             <div class="text-center" style="position: relative; padding: 0 30px;">
-                                <div style="font-size: 0.75rem; color: var(--text-secondary); letter-spacing: 0.1em; font-weight: 700;"><?= strtoupper(date('M d | H:i', strtotime($next_match['match_date']))) ?></div>
-                                <div style="font-size: 1.5rem; font-weight: 900; margin: 8px 0; color: var(--primary-light);">VS</div>
-                                <div style="font-size: 0.7rem; font-weight: 700; color: var(--text-muted);"><?= strtoupper(htmlspecialchars($next_match['competition_name'])) ?></div>
+                                <div class="stat-subtext"><?= strtoupper(date('M d | H:i', strtotime($next_match['match_date']))) ?></div>
+                                <div class="match-verses">VS</div>
+                                <div class="stat-micro-label"><?= strtoupper(htmlspecialchars($next_match['competition_name'])) ?></div>
                             </div>
                             <div class="text-center">
-                                <div style="font-size: 2.5rem; margin-bottom: 12px; filter: drop-shadow(0 0 10px rgba(255,255,255,0.1));">⚔️</div>
-                                <div style="font-weight: 800; font-size: 1.1rem;"><?= htmlspecialchars($next_match['opponent']) ?></div>
+                                <div class="match-hero-icon">⚔️</div>
+                                <div class="font-bold" style="font-size: 1.1rem;"><?= htmlspecialchars($next_match['opponent']) ?></div>
                             </div>
                         </div>
                         
                         <div style="margin-top: 20px; border-top: 1px solid var(--card-border); padding-top: 20px; display: flex; gap: 24px;">
                             <div style="flex: 1;">
-                                <div class="stat-label" style="font-size: 0.65rem; margin-bottom: 4px;">Energy & Rest</div>
-                                <div style="font-weight: 800; color: <?= $next_match['days_rest'] < 4 ? 'var(--danger)' : 'var(--success)' ?>">
+                                <div class="stat-micro-label">Energy & Rest</div>
+                                <div class="font-black" style="color: <?= $next_match['days_rest'] < 4 ? 'var(--danger)' : 'var(--success)' ?>">
                                     <?= $next_match['days_rest'] ?> DAYS GAP
                                 </div>
                             </div>
                             <div style="flex: 1;">
-                                <div class="stat-label" style="font-size: 0.65rem; margin-bottom: 4px;">Recent H2H</div>
+                                <div class="stat-micro-label">Recent H2H</div>
                                 <div style="display: flex; gap: 4px;">
                                     <?php if (empty($next_match['h2h'])): ?>
                                         <span class="text-muted" style="font-size: 0.8rem;">No History</span>
                                     <?php else: ?>
                                         <?php foreach ($next_match['h2h'] as $h): ?>
-                                            <span class="badge badge-<?= $h['result'] ?>" style="width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; padding: 0; font-size: 0.65rem; border-radius: 6px;">
+                                            <span class="badge badge-<?= $h['result'] ?> h2h-badge">
                                                 <?= strtoupper(substr($h['result'], 0, 1)) ?>
                                             </span>
                                         <?php endforeach; ?>
@@ -105,7 +108,7 @@ $secondary_color = $save['secondary_color'];
                 </div>
 
                 <!-- 2. Board Confidence -->
-                <div class="stat-card animate-fade-in" style="text-align: center;">
+                <div class="stat-card animate-fade-in text-center">
                     <h3 class="stat-label">Board Trust</h3>
                     
                     <div style="position: relative; width: 140px; height: 70px; margin: 24px auto; overflow: hidden;">
@@ -115,10 +118,10 @@ $secondary_color = $save['secondary_color'];
                             $color = $confidence > 80 ? 'var(--success)' : ($confidence > 50 ? 'var(--warning)' : 'var(--danger)');
                         ?>
                         <div style="position: absolute; top: 0; left: 0; width: 140px; height: 140px; border-radius: 50%; border: 12px solid transparent; border-top-color: <?= $color ?>; border-right-color: <?= $color ?>; transform: rotate(<?= $deg - 45 ?>deg); box-sizing: border-box; transition: transform 1.5s cubic-bezier(0.34, 1.56, 0.64, 1);"></div>
-                        <div style="position: absolute; bottom: 0; width: 100%; text-align: center; font-size: 1.75rem; font-weight: 900; color: <?= $color ?>;"><?= $confidence ?>%</div>
+                        <div class="font-black" style="position: absolute; bottom: 0; width: 100%; text-align: center; font-size: 1.75rem; color: <?= $color ?>;"><?= $confidence ?>%</div>
                     </div>
                     
-                    <div style="font-size: 0.75rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em;">
+                    <div class="font-black" style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em;">
                         <?= $confidence > 80 ? 'UNTOUCHABLE' : ($confidence > 50 ? 'SECURE' : 'CRITICAL') ?>
                     </div>
                 </div>
@@ -127,20 +130,20 @@ $secondary_color = $save['secondary_color'];
                 <div class="stat-card animate-fade-in">
                     <h3 class="stat-label">Squad Intelligence</h3>
                     <?php if (empty($depth_warnings)): ?>
-                         <div style="text-align: center; padding: 24px;">
+                         <div class="text-center" style="padding: 24px;">
                             <div style="font-size: 2.5rem; margin-bottom: 12px;">💎</div>
-                            <div style="font-weight: 800; color: var(--success); font-size: 0.8rem; text-transform: uppercase;">Balanced</div>
-                            <div style="color: var(--text-muted); font-size: 0.75rem; margin-top: 4px;">Minimal risks found.</div>
+                            <div class="font-black text-success" style="font-size: 0.8rem; text-transform: uppercase;">Balanced</div>
+                            <div class="text-muted" style="font-size: 0.75rem; margin-top: 4px;">Minimal risks found.</div>
                          </div>
                     <?php else: ?>
                         <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 8px;">
                             <?php foreach (array_slice($depth_warnings, 0, 2) as $w): ?>
                                 <div style="background: rgba(239, 68, 68, 0.05); border: 1px solid rgba(239, 68, 68, 0.1); border-left: 4px solid var(--danger); padding: 12px; border-radius: 12px;">
-                                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                                        <span style="font-weight: 800; font-size: 0.8rem;"><?= $w['pos'] ?></span>
+                                    <div class="flex-between">
+                                        <span class="font-black" style="font-size: 0.8rem;"><?= $w['pos'] ?></span>
                                         <span class="badge badge-loss" style="font-size: 0.6rem;">LOW DEPTH</span>
                                     </div>
-                                    <div style="color: var(--text-secondary); font-size: 0.7rem; margin-top: 4px;">Found: <strong><?= $w['count'] ?></strong> / Target: <?= $w['needed'] ?></div>
+                                    <div class="text-secondary" style="font-size: 0.7rem; margin-top: 4px;">Found: <strong><?= $w['count'] ?></strong> / Target: <?= $w['needed'] ?></div>
                                 </div>
                             <?php endforeach; ?>
                         </div>
@@ -376,5 +379,6 @@ $secondary_color = $save['secondary_color'];
             </div>
         </main>
     </div>
+    <?php include '../includes/ticker.php'; ?>
 </body>
 </html>

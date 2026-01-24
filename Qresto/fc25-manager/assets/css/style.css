@@ -1,49 +1,7 @@
 /* FC25 Manager Career Companion - Ultra Premium Glassmorphism Theme */
+@import 'variables.css';
 @import 'loader.css';
 
-
-:root {
-    /* Core Brand Colors - Vibrant & Neon */
-    --primary-color: #7c3aed;
-    /* Electric Violet */
-    --primary-light: #a78bfa;
-    --secondary-color: #00ff85;
-    /* Cyber Mint */
-    --secondary-glow: rgba(0, 255, 133, 0.4);
-    --accent-color: #f43f5e;
-    /* Rose Pulse */
-    --accent-glow: rgba(244, 63, 94, 0.4);
-
-    /* Backgrounds & Gradients */
-    --bg-dark: #050507;
-    --bg-surface: #0a0a0f;
-    --card-bg: rgba(255, 255, 255, 0.03);
-    --card-border: rgba(255, 255, 255, 0.06);
-    --glass-blur: blur(24px);
-    --sidebar-bg: rgba(7, 7, 10, 0.95);
-
-    /* Text Colors */
-    --text-primary: #f8fafc;
-    --text-secondary: #94a3b8;
-    --text-muted: #64748b;
-
-    /* Functional Colors */
-    --success: #10b981;
-    --warning: #f59e0b;
-    --danger: #ef4444;
-    --info: #0ea5e9;
-
-    /* Shadows & Glows */
-    --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.4);
-    --shadow-lg: 0 32px 64px -12px rgba(0, 0, 0, 0.8);
-    --glow-primary: 0 0 30px rgba(124, 58, 237, 0.2);
-    --glow-secondary: 0 0 25px rgba(0, 255, 133, 0.2);
-
-    /* Transitions */
-    --transition-fast: 0.15s cubic-bezier(0.16, 1, 0.3, 1);
-    --transition-smooth: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-    --transition-bounce: 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
 
 .modal {
     position: fixed;
@@ -283,7 +241,18 @@ a {
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 4px;
+    /* Tighter gap */
+}
+
+.nav-category {
+    font-size: 0.65rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    padding: 8px 12px 4px 12px;
+    margin-top: 4px;
 }
 
 .nav-link {
@@ -689,6 +658,92 @@ a {
 
 .mt-4 {
     margin-top: 32px;
+}
+
+/* Utilities */
+.flex-between {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.flex-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-right {
+    text-align: right;
+}
+
+.text-muted {
+    color: var(--text-muted) !important;
+}
+
+.text-danger {
+    color: var(--danger) !important;
+}
+
+.text-success {
+    color: var(--success) !important;
+}
+
+.font-bold {
+    font-weight: 700;
+}
+
+.font-black {
+    font-weight: 900;
+}
+
+/* Dashboard Specific Components */
+.match-hero-icon {
+    font-size: 2.5rem;
+    margin-bottom: 12px;
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.1));
+}
+
+.match-verses {
+    font-size: 1.5rem;
+    font-weight: 900;
+    margin: 8px 0;
+    color: var(--primary-light);
+}
+
+.stat-subtext {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    letter-spacing: 0.1em;
+    font-weight: 700;
+}
+
+.stat-micro-label {
+    font-size: 0.65rem;
+    font-weight: 800;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+    text-transform: uppercase;
+}
+
+.badge-soft-primary {
+    background: rgba(124, 58, 237, 0.1);
+    color: var(--primary-light);
+}
+
+.h2h-badge {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    font-size: 0.65rem;
+    border-radius: 6px;
 }
 
 /* Club Selection */

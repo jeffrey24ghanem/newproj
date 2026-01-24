@@ -1,0 +1,84 @@
+:root {
+    /* --- Brand Palette --- */
+    --primary-color: #7c3aed;
+    /* Electric Violet */
+    --primary-light: #a78bfa;
+    --primary-dark: #5b21b6;
+
+    --secondary-color: #00ff85;
+    /* Cyber Mint */
+    --secondary-glow: rgba(0, 255, 133, 0.4);
+
+    --accent-color: #f43f5e;
+    /* Rose Pulse */
+    --accent-glow: rgba(244, 63, 94, 0.4);
+
+    --danger-color: #ef4444;
+    /* Relegation Red */
+    --warning-color: #f59e0b;
+    --success-color: #10b981;
+    --info-color: #0ea5e9;
+
+    /* --- Backgrounds & Surfaces --- */
+    --bg-dark: #050507;
+    /* Deepest Dark */
+    --bg-surface: #0a0a0f;
+    --card-bg: rgba(255, 255, 255, 0.03);
+    --sidebar-bg: rgba(7, 7, 10, 0.95);
+
+    --bg-glass: rgba(15, 23, 42, 0.6);
+    --bg-glass-heavy: rgba(15, 23, 42, 0.85);
+
+    /* --- Text Colors --- */
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+
+    /* --- Borders & Effects --- */
+    --card-border: rgba(255, 255, 255, 0.06);
+    --glass-border: 1px solid rgba(255, 255, 255, 0.05);
+    --glass-blur: blur(24px);
+
+    --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 32px 64px -12px rgba(0, 0, 0, 0.8);
+
+    --glow-primary: 0 0 30px rgba(124, 58, 237, 0.2);
+    --glow-secondary: 0 0 25px rgba(0, 255, 133, 0.2);
+
+
+    /* --- Typography --- */
+    --font-heading: 'Outfit', sans-serif;
+    --font-body: 'Inter', sans-serif;
+
+    /* --- Spacing --- */
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+    --spacing-2xl: 48px;
+
+    /* --- Animation --- */
+    --transition-fast: 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+    --transition-base: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    --transition-bounce: 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Base resets requiring variables */
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-heading);
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+}

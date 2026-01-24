@@ -563,6 +563,23 @@ function formatCurrency($amount) {
     return '£' . number_format($amount, 0);
 }
 
+function parseCurrency($str) {
+    if (!$str) return 0;
+    // Remove currency symbols and non-numeric chars except . and K/M
+    $clean = preg_replace('/[^0-9\.KMkm]/', '', $str);
+    
+    $multiplier = 1;
+    if (stripos($clean, 'K') !== false) {
+        $multiplier = 1000;
+        $clean = str_ireplace('K', '', $clean);
+    } elseif (stripos($clean, 'M') !== false) {
+        $multiplier = 1000000;
+        $clean = str_ireplace('M', '', $clean);
+    }
+    
+    return (float)$clean * $multiplier;
+}
+
 // -----------------------------------------------------------------------------
 // NEW FEATURES: Board & History
 // -----------------------------------------------------------------------------

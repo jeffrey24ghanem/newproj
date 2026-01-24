@@ -479,7 +479,11 @@ foreach ($current_starting as $pos => $p) {
             available.sort((a, b) => {
                 const aFit = validPos.includes(a.position) ? 1 : 0;
                 const bFit = validPos.includes(b.position) ? 1 : 0;
-                return bFit - aFit || b.overall_rating - a.overall_rating;
+                // Prioritize Fit > Form Rating > Overall Rating
+                if (bFit !== aFit) return bFit - aFit;
+                const formDiff = parseFloat(b.form_rating || 0) - parseFloat(a.form_rating || 0);
+                if (Math.abs(formDiff) > 0.1) return formDiff;
+                return b.overall_rating - a.overall_rating;
             });
 
             available.forEach(p => {

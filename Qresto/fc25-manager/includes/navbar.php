@@ -2,79 +2,75 @@
 // Function to determine active class
 function isPageActive($pageName) {
     if (basename($_SERVER['PHP_SELF']) == $pageName) {
-        // Special case for dashboard.php if checking root or other aliases, but for now exact match is fine
         return 'active';
     }
     return '';
 }
+
+// Navigation Configuration with Categories
+$navMenu = [
+    'Main' => [
+        ['label' => 'Dashboard',    'url' => 'dashboard.php',      'icon' => '📊'],
+    ],
+    'Squad Management' => [
+        ['label' => 'Squad',        'url' => 'squad.php',          'icon' => '👥'],
+        ['label' => 'Lineup',       'url' => 'lineup.php',         'icon' => '📋'],
+        ['label' => 'Academy',      'url' => 'academy.php',        'icon' => '🎓'],
+        ['label' => 'Transfers',    'url' => 'transfers.php',      'icon' => '🔄'],
+    ],
+    'Match Day' => [
+        ['label' => 'Matches',      'url' => 'matches.php',        'icon' => '⚽'],
+        ['label' => 'War Room',     'url' => 'war_room.php',       'icon' => '⚔️'],
+        ['label' => 'Live Command', 'url' => 'live_match.php',     'icon' => '🔴'],
+    ],
+    'Analysis' => [
+        ['label' => 'Performance',  'url' => 'performance.php',    'icon' => '📈'],
+        ['label' => 'Statistics',   'url' => 'stats.php',          'icon' => '📑'],
+        ['label' => 'Career Legend','url' => 'career_summary.php', 'icon' => '🏆'],
+    ],
+    'Club Operations' => [
+        ['label' => 'Finance',      'url' => 'finance.php',        'icon' => '💰'],
+        ['label' => 'Import Data',  'url' => 'import.php',         'icon' => '📥'],
+        ['label' => 'Settings',     'url' => 'settings.php',       'icon' => '⚙️'],
+    ]
+];
 ?>
         <!-- Sidebar -->
         <aside class="sidebar">
             <div class="sidebar-header">
-                <div class="club-name text-gradient"><?= htmlspecialchars($save['club_name']) ?></div>
-                <div class="season-info"><?= htmlspecialchars($save['season']) ?></div>
+                <div class="club-name text-gradient"><?= htmlspecialchars($save['club_name'] ?? 'FC Manager') ?></div>
+                <div class="season-info" style="margin-bottom: 0;"><?= htmlspecialchars($save['season'] ?? 'Season 1') ?></div>
             </div>
 
-            <nav>
+            <nav style="flex: 1; overflow-y: auto; padding-right: 8px;">
                 <ul class="nav-menu">
-                    <li class="nav-item">
-                        <a href="dashboard.php" class="nav-link <?= isPageActive('dashboard.php') ?>">
-                            <span class="nav-icon">📊</span>
-                            <span>Dashboard</span>
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="squad.php" class="nav-link <?= isPageActive('squad.php') ?>">
-                            <span class="nav-icon">👥</span>
-                            <span>Squad</span>
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="matches.php" class="nav-link <?= isPageActive('matches.php') ?>">
-                            <span class="nav-icon">⚽</span>
-                            <span>Matches</span>
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="lineup.php" class="nav-link <?= isPageActive('lineup.php') ?>">
-                            <span class="nav-icon">📋</span>
-                            <span>Lineup</span>
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="performance.php" class="nav-link <?= isPageActive('performance.php') ?>">
-                            <span class="nav-icon">📈</span>
-                            <span>Performance</span>
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="stats.php" class="nav-link <?= isPageActive('stats.php') ?>">
-                            <span class="nav-icon">📑</span>
-                            <span>Statistics</span>
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="career_summary.php" class="nav-link <?= isPageActive('career_summary.php') ?>">
-                            <span class="nav-icon">🏆</span>
-                            <span>Career Legend</span>
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="transfers.php" class="nav-link <?= isPageActive('transfers.php') ?>">
-                            <span class="nav-icon">🔄</span>
-                            <span>Transfers</span>
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="settings.php" class="nav-link <?= isPageActive('settings.php') ?>">
-                            <span class="nav-icon">⚙️</span>
-                            <span>Settings</span>
-                        </a>
-                    </li>
+                    <?php foreach ($navMenu as $category => $items): ?>
+                        <?php if ($category !== 'Main'): ?>
+                            <li class="nav-category"><?= $category ?></li>
+                        <?php endif; ?>
+                        
+                        <?php foreach ($items as $item): ?>
+                            <li class="nav-item">
+                                <a href="<?= $item['url'] ?>" class="nav-link <?= isPageActive($item['url']) ?>">
+                                    <span class="nav-icon"><?= $item['icon'] ?></span>
+                                    <span><?= $item['label'] ?></span>
+                                </a>
+                            </li>
+                        <?php endforeach; ?>
+                        
+                        <!-- Spacer between groups -->
+                        <li style="height: 12px;"></li>
+                    <?php endforeach; ?>
                 </ul>
             </nav>
+            
+            <div style="margin-top: auto; padding-top: 20px; border-top: 1px solid var(--card-border);">
+                <a href="../logout.php" class="nav-link" style="color: var(--danger);">
+                    <span class="nav-icon">🚪</span>
+                    <span>Logout</span>
+                </a>
+            </div>
         </aside>
         
         <!-- Page Loader Activation -->
         <script src="../assets/js/loader.js"></script>
-
