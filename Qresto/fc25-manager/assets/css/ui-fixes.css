@@ -1,0 +1,381 @@
+/* ===================================
+   UI/UX FIXES - Form & Dropdown Visibility
+   MAXIMUM SPECIFICITY VERSION
+   ================================== */
+
+/* CRITICAL: Force all labels to be visible - NO WHITE TEXT */
+label,
+.form-label,
+label.form-label,
+div label,
+form label,
+.form-group label,
+.glass-panel label,
+.card label {
+    color: #94a3b8 !important;
+    /* Direct hex instead of var */
+    font-weight: 600 !important;
+    margin-bottom: 8px;
+    display: block;
+}
+
+/* Special case for inline labels (checkboxes/radios) */
+label:has(input[type="checkbox"]),
+label:has(input[type="radio"]),
+.checkbox-label,
+.radio-label {
+    display: flex !important;
+    align-items: center;
+    gap: 8px;
+    color: #94a3b8 !important;
+    cursor: pointer;
+}
+
+/* Form inputs - ensure proper contrast */
+.form-input,
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="date"],
+input[type="time"],
+textarea,
+select {
+    background: rgba(0, 0, 0, 0.4) !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    color: #ffffff !important;
+    padding: 12px 16px !important;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    width: 100%;
+    transition: all 0.2s ease;
+}
+
+.form-input:focus,
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none !important;
+    border-color: #a78bfa !important;
+    /* Primary light */
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.2) !important;
+    background: rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Placeholder text visibility */
+.form-input::placeholder,
+input::placeholder,
+textarea::placeholder {
+    color: rgba(255, 255, 255, 0.5) !important;
+}
+
+/* Select dropdowns - MAXIMUM visibility */
+select {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    background-color: rgba(0, 0, 0, 0.4) !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23ffffff' d='M6 9L1 4h10z'/%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 12px center !important;
+    padding-right: 40px !important;
+    cursor: pointer !important;
+    color: #ffffff !important;
+}
+
+select option {
+    background: #1a1a1f !important;
+    background-color: #1a1a1f !important;
+    color: #ffffff !important;
+    padding: 12px !important;
+}
+
+select option:hover,
+select option:checked,
+select option:focus {
+    background: #7c3aed !important;
+    background-color: #7c3aed !important;
+    color: #ffffff !important;
+}
+
+/* Checkbox and Radio visibility */
+input[type="checkbox"],
+input[type="radio"] {
+    width: auto !important;
+    min-width: 16px !important;
+    height: 16px !important;
+    margin-right: 8px !important;
+    accent-color: #7c3aed !important;
+    cursor: pointer !important;
+}
+
+/* CRITICAL: Button visibility - ALL buttons must be visible */
+.btn,
+button,
+input[type="submit"],
+input[type="button"],
+button[type="submit"],
+button[type="button"],
+.button,
+a.btn {
+    font-weight: 700 !important;
+    padding: 12px 24px !important;
+    border-radius: 8px !important;
+    border: none !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+    display: inline-block !important;
+    text-align: center !important;
+}
+
+/* Primary buttons - PURPLE GRADIENT */
+.btn-primary,
+button.btn-primary,
+.btn.btn-primary {
+    background: linear-gradient(135deg, #7c3aed, #5b21b6) !important;
+    color: #ffffff !important;
+    border: none !important;
+    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3) !important;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #8b5cf6, #6d28d9) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 20px rgba(124, 58, 237, 0.4) !important;
+}
+
+/* Secondary buttons - VISIBLE OUTLINE */
+.btn-secondary,
+button.btn-secondary,
+.btn.btn-secondary {
+    background: rgba(255, 255, 255, 0.1) !important;
+    color: #ffffff !important;
+    border: 2px solid rgba(255, 255, 255, 0.3) !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2) !important;
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.15) !important;
+    border-color: rgba(255, 255, 255, 0.5) !important;
+    transform: translateY(-2px) !important;
+}
+
+/* Success/Danger buttons */
+.btn-success {
+    background: linear-gradient(135deg, #10b981, #059669) !important;
+    color: #ffffff !important;
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #ef4444, #dc2626) !important;
+    color: #ffffff !important;
+}
+
+/* Ensure submit buttons are always visible */
+input[type="submit"],
+button[type="submit"] {
+    background: linear-gradient(135deg, #7c3aed, #5b21b6) !important;
+    color: #ffffff !important;
+    font-weight: 800 !important;
+    padding: 14px 32px !important;
+}
+
+/* Alert messages visibility */
+.alert {
+    padding: 16px;
+    border-radius: 8px;
+    margin: 16px 0;
+    font-weight: 600;
+}
+
+.alert-error {
+    background: rgba(239, 68, 68, 0.15);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    color: #fca5a5 !important;
+}
+
+.alert-success {
+    background: rgba(16, 185, 129, 0.15);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    color: #6ee7b7 !important;
+}
+
+.alert-warning {
+    background: rgba(245, 158, 11, 0.15);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    color: #fcd34d !important;
+}
+
+/* Table visibility fixes */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-secondary) !important;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    padding: 12px;
+    text-align: left;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    color: var(--text-primary) !important;
+}
+
+tr:hover {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+/* Badge visibility */
+.badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff !important;
+}
+
+/* Modal content visibility */
+.modal-content {
+    background: rgba(15, 15, 20, 0.98) !important;
+    backdrop-filter: blur(40px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.modal-title {
+    color: #fff !important;
+}
+
+.modal-subtitle {
+    color: var(--text-secondary) !important;
+}
+
+/* Card visibility */
+.card,
+.glass-panel {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 16px;
+    padding: 24px;
+}
+
+/* Ensure all text in cards is visible */
+.card h1,
+.card h2,
+.card h3,
+.card h4,
+.card h5,
+.card h6,
+.glass-panel h1,
+.glass-panel h2,
+.glass-panel h3,
+.glass-panel h4,
+.glass-panel h5,
+.glass-panel h6 {
+    color: #fff !important;
+}
+
+.card p,
+.glass-panel p {
+    color: var(--text-secondary) !important;
+}
+
+/* Stat displays */
+.stat-value {
+    color: #fff !important;
+    font-weight: 900;
+    font-size: 2rem;
+}
+
+.stat-label {
+    color: var(--text-muted) !important;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Dropdown menu visibility */
+.dropdown-menu {
+    background: rgba(15, 15, 20, 0.98) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 8px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+}
+
+.dropdown-item {
+    color: var(--text-primary) !important;
+    padding: 10px 16px;
+    border-radius: 6px;
+    transition: all 0.15s ease;
+}
+
+.dropdown-item:hover {
+    background: rgba(124, 58, 237, 0.2);
+    color: #fff !important;
+}
+
+/* Ensure links are visible */
+a {
+    color: var(--primary-light) !important;
+}
+
+a:hover {
+    color: #fff !important;
+}
+
+/* Grid layouts - ensure proper spacing */
+.grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+@media (max-width: 768px) {
+    .grid-2 {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Responsive form fixes */
+@media (max-width: 640px) {
+
+    .form-input,
+    input,
+    select,
+    textarea {
+        font-size: 16px;
+        /* Prevents zoom on iOS */
+    }
+}
+
+/* Loading states */
+.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+/* Disabled states */
+input:disabled,
+select:disabled,
+textarea:disabled,
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Focus visible for accessibility */
+*:focus-visible {
+    outline: 2px solid var(--primary-light);
+    outline-offset: 2px;
+}

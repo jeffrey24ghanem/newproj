@@ -1,0 +1,17 @@
+{
+    "name": "fc25-manager/analytics",
+    "description": "FC25 Manager - Career Mode Companion App",
+    "type": "project",
+    "require": {
+        "php": ">=7.4",
+        "tecnickcom/tcpdf": "^6.6"
+    },
+    "autoload": {
+        "psr-4": {
+            "FC25Manager\\": "src/"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true
+    }
+}

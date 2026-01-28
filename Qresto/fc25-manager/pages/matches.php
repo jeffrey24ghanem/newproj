@@ -1,5 +1,7 @@
 <?php
 require_once '../includes/functions.php';
+require_once '../includes/atmosphere.php';
+require_once '../includes/narrative.php';
 requireLogin();
 
 $save = getActiveSave();
@@ -47,6 +49,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($stmt->execute([$save['save_id'], $competition_id, $opponent, $match_date, $home_away, 
                            $team_score, $opponent_score, $result, $match_week, $match_round, $notes,
                            $difficulty, $importance])) {
+            
+            // If result is final immediately (e.g. past match), generate narrative
+            if ($result !== 'pending') {
+                 generateHeadline($save['save_id'], 'match_result', [
+                    'result' => $result,
+                    'opponent' => $opponent,
+                    'club_name' => $save['club_name']
+                ]);
+            }
             $_SESSION['success'] = "Match added successfully!";
         } else {
             $_SESSION['error'] = "Failed to add match.";
@@ -62,6 +73,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $tactic_tag = sanitize($_POST['tactic_tag'] ?? '');
         $result = getMatchResult($team_score, $opponent_score);
         
+        // Fetch Opponent Name for context
+        $stmt = $db->prepare("SELECT opponent FROM matches WHERE match_id = ?");
+        $stmt->execute([$match_id]);
+        $opponent_name = $stmt->fetchColumn();
+
         $stmt = $db->prepare("
             UPDATE matches 
             SET team_score = ?, opponent_score = ?, result = ?, tactic_tag = ?
@@ -71,6 +87,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($stmt->execute([$team_score, $opponent_score, $result, $tactic_tag, $match_id, $save['save_id']])) {
             // Also update form history
             recordFormHistory($save['save_id'], $match_id);
+            
+            // Generate Narrative
+            generateHeadline($save['save_id'], 'match_result', [
+                'result' => $result,
+                'opponent' => $opponent_name,
+                'club_name' => $save['club_name']
+            ]);
+
             $_SESSION['success'] = "Match score and analysis updated!";
         }
         header('Location: matches.php');
@@ -183,6 +207,13 @@ if ($filter !== 'all') {
                 <a href="?filter=league" class="filter-tab <?= $filter === 'league' ? 'active' : '' ?>">League</a>
                 <a href="?filter=cup" class="filter-tab <?= $filter === 'cup' ? 'active' : '' ?>">Domestic Cup</a>
                 <a href="?filter=continental" class="filter-tab <?= $filter === 'continental' ? 'active' : '' ?>">Continental</a>
+            </div>
+
+            <!-- Export Button -->
+            <div style="display: flex; justify-content: flex-end; margin-bottom: 20px;">
+                <a href="../api/export_csv_preview.php?type=matches" class="btn btn-secondary" style="font-size: 0.9rem; padding: 10px 20px;">
+                    📊 Export Matches (CSV)
+                </a>
             </div>
 
             <?php if (!empty($matches)): ?>
@@ -502,5 +533,6 @@ if ($filter !== 'all') {
             }
         }
     </script>
+    <script src="../assets/js/export-feedback.js"></script>
 </body>
 </html>

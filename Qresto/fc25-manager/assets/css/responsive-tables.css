@@ -1,0 +1,180 @@
+/* FC25 Manager - Responsive Tables */
+
+/* ============================================
+   TABLE CONTAINERS
+   ============================================ */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 20px 0;
+    border-radius: 24px;
+}
+
+/* Scrollbar styling for tables */
+.table-container::-webkit-scrollbar {
+    height: 8px;
+}
+
+.table-container::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+}
+
+.table-container::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+}
+
+.table-container::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-light);
+}
+
+/* ============================================
+   TABLET RESPONSIVE TABLES (< 1024px)
+   ============================================ */
+@media (max-width: 1023px) {
+    .table-container {
+        border: 1px solid var(--border-color);
+    }
+
+    table {
+        min-width: 600px;
+    }
+
+    /* Sticky first column */
+    table th:first-child,
+    table td:first-child {
+        position: sticky;
+        left: 0;
+        background: var(--card-bg);
+        z-index: 10;
+        box-shadow: 2px 0 4px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Ensure header stays above sticky column */
+    table th:first-child {
+        z-index: 11;
+    }
+}
+
+/* ============================================
+   MOBILE CARD VIEW (< 768px)
+   ============================================ */
+@media (max-width: 767px) {
+
+    /* Hide table, show cards */
+    .table-mobile-cards {
+        display: none;
+    }
+
+    /* Mobile card list */
+    .mobile-card-list {
+        display: block;
+    }
+
+    .mobile-card {
+        background: var(--card-bg);
+        border-radius: 16px;
+        padding: 20px;
+        margin-bottom: 16px;
+        border: 1px solid var(--border-color);
+        transition: all 0.3s ease;
+    }
+
+    .mobile-card:active {
+        transform: scale(0.98);
+        background: rgba(255, 255, 255, 0.05);
+    }
+
+    .mobile-card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 16px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .mobile-card-title {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #fff;
+    }
+
+    .mobile-card-body {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+    }
+
+    .mobile-card-field {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .mobile-card-label {
+        font-size: 0.7rem;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        font-weight: 700;
+    }
+
+    .mobile-card-value {
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: var(--text-primary);
+    }
+
+    /* Full width fields */
+    .mobile-card-field.full-width {
+        grid-column: 1 / -1;
+    }
+}
+
+/* ============================================
+   RESPONSIVE TABLE UTILITIES
+   ============================================ */
+
+/* Compact table for mobile */
+@media (max-width: 767px) {
+
+    .table th,
+    .table td {
+        padding: 12px 16px;
+        font-size: 0.85rem;
+    }
+
+    .table th {
+        font-size: 0.65rem;
+    }
+}
+
+/* Hide specific columns on mobile */
+@media (max-width: 767px) {
+    .hide-mobile-column {
+        display: none;
+    }
+}
+
+/* Horizontal scroll indicator */
+.table-container::after {
+    content: '← Scroll →';
+    position: absolute;
+    bottom: 8px;
+    right: 16px;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+@media (max-width: 1023px) {
+    .table-container:not(.scrolled)::after {
+        opacity: 1;
+    }
+}

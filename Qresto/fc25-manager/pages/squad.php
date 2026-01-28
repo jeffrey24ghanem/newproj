@@ -200,8 +200,24 @@ if ($total_played == 0) $total_played = 1;
                             <h1 class="page-title">Squad Command</h1>
                             <p class="page-subtitle">Human capital management & tactical depth</p>
                         </div>
-                        <button onclick="showAddPlayerModal()" class="btn btn-primary animate-pulse-glow" style="font-weight: 800;">+ INDUCT PLAYER</button>
+                        <div style="display: flex; gap: 12px; align-items: center;">
+                            <a href="player_comparison.php" class="btn btn-secondary" style="font-weight: 700;">⚖️ Compare Players</a>
+                            <button onclick="showAddPlayerModal()" class="btn btn-primary animate-pulse-glow" style="font-weight: 800;">+ INDUCT PLAYER</button>
+                        </div>
                     </div>
+                </div>
+
+                <!-- Export Buttons -->
+                <div style="display: flex; gap: 12px; margin-bottom: 24px; justify-content: flex-end; flex-wrap: wrap;">
+                    <a href="../api/export_csv_preview.php?type=squad" class="btn btn-secondary" style="font-size: 0.9rem; padding: 10px 20px;">
+                        📊 Export Squad (CSV)
+                    </a>
+                    <a href="../api/export_csv_preview.php?type=statistics" class="btn btn-secondary" style="font-size: 0.9rem; padding: 10px 20px;">
+                        📈 Export Stats (CSV)
+                    </a>
+                    <a href="../api/export_pdf.php" class="btn btn-primary" style="font-size: 0.9rem; padding: 10px 20px;" target="_blank">
+                        📄 Season Report (HTML)
+                    </a>
                 </div>
 
             <?php if (isset($_SESSION['success'])): ?>
@@ -301,12 +317,14 @@ if ($total_played == 0) $total_played = 1;
                                             <?php endif; ?>
                                         </td>
                                         <td>
-                                            <div style="font-weight: 700; color: #fff; font-size: 1rem;"><?= htmlspecialchars($player['player_name']) ?></div>
-                                            <?php if ($player['overall_rating'] >= 88): ?>
-                                                <div style="font-size: 0.6rem; color: #ffd700; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 800; margin-top: 2px;">★ WORLD CLASS</div>
-                                            <?php elseif ($player['overall_rating'] >= 84): ?>
-                                                <div style="font-size: 0.6rem; color: var(--primary-light); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 800; margin-top: 2px;">★ ELITE</div>
-                                            <?php endif; ?>
+                                            <a href="player_profile.php?id=<?= $player['player_id'] ?>" style="text-decoration: none; color: inherit; display: block; transition: all 0.3s ease;" onmouseover="this.style.color='var(--primary-light)'" onmouseout="this.style.color='inherit'">
+                                                <div style="font-weight: 700; color: #fff; font-size: 1rem;"><?= htmlspecialchars($player['player_name']) ?></div>
+                                                <?php if ($player['overall_rating'] >= 88): ?>
+                                                    <div style="font-size: 0.6rem; color: #ffd700; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 800; margin-top: 2px;">★ WORLD CLASS</div>
+                                                <?php elseif ($player['overall_rating'] >= 84): ?>
+                                                    <div style="font-size: 0.6rem; color: var(--primary-light); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 800; margin-top: 2px;">★ ELITE</div>
+                                                <?php endif; ?>
+                                            </a>
                                         </td>
                                         <td><span class="badge" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: var(--text-secondary);"><?= $player['position'] ?></span></td>
                                         <td style="color: var(--text-secondary);"><?= $player['age'] ?></td>
@@ -443,5 +461,6 @@ if ($total_played == 0) $total_played = 1;
             }
         }
     </script>
+    <script src="../assets/js/export-feedback.js"></script>
 </body>
 </html>

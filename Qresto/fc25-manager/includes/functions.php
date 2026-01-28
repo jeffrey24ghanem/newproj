@@ -1,6 +1,6 @@
 <?php
-session_start();
-require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../config/bootstrap.php';
+require_once __DIR__ . '/auth_helpers.php';
 
 // Security Functions
 function sanitize($data) {
@@ -37,43 +37,7 @@ function hex2rgba($color, $opacity = false) {
     return $output;
 }
 
-function isLoggedIn() {
-    return isset($_SESSION['user_id']) && !empty($_SESSION['user_id']);
-}
-
-function requireLogin() {
-    if (!isLoggedIn()) {
-        header('Location: /index.php');
-        exit;
-    }
-}
-
-function getCurrentUser() {
-    if (!isLoggedIn()) return null;
-    
-    $db = getDB();
-    $stmt = $db->prepare("SELECT user_id, username, email, created_at FROM users WHERE user_id = ?");
-    $stmt->execute([$_SESSION['user_id']]);
-    return $stmt->fetch();
-}
-
-// Career Save Functions
-function getActiveSave() {
-    if (!isLoggedIn()) return null;
-    
-    $db = getDB();
-    $stmt = $db->prepare("
-        SELECT cs.*, c.club_name, c.primary_color, c.secondary_color, 
-               l.league_name, l.country
-        FROM career_saves cs
-        JOIN clubs c ON cs.club_id = c.club_id
-        JOIN leagues l ON c.league_id = l.league_id
-        WHERE cs.user_id = ? AND cs.is_active = 1
-        LIMIT 1
-    ");
-    $stmt->execute([$_SESSION['user_id']]);
-    return $stmt->fetch();
-}
+// Career Save Functions - getActiveSave() moved to auth_helpers.php
 
 function getLeagues() {
     $db = getDB();
@@ -95,117 +59,28 @@ function getCompetitionsByLeague($league_id) {
     return $stmt->fetchAll();
 }
 
-// Player Functions
+// Player Functions - Using New Architecture
+use FC25Manager\Player\PlayerRepository;
+use FC25Manager\Player\PlayerService;
+
 function getSquadPlayers($save_id) {
-    $db = getDB();
-    $stmt = $db->prepare("
-        SELECT * FROM players 
-        WHERE save_id = ? AND is_active = 1 
-        ORDER BY 
-            CASE position
-                WHEN 'GK' THEN 1
-                WHEN 'LB' THEN 2 WHEN 'CB' THEN 3 WHEN 'RB' THEN 4
-                WHEN 'CDM' THEN 5 WHEN 'CM' THEN 6 WHEN 'CAM' THEN 7
-                WHEN 'LW' THEN 8 WHEN 'RW' THEN 9 WHEN 'ST' THEN 10
-                ELSE 11
-            END,
-            bench_score DESC
-    ");
-    $stmt->execute([$save_id]);
-    return $stmt->fetchAll();
+    $repo = new PlayerRepository();
+    return $repo->findBySaveId($save_id);
 }
 
 function calculateBenchScore($overall, $form) {
-    // Bench Score = (Overall * 0.6) + (Form * 4)
-    return round(($overall * 0.6) + ($form * 4), 1);
+    $service = new PlayerService();
+    return $service->calculateBenchScore($overall, $form);
 }
 
 function updatePlayerForm($player_id, $match_rating) {
-    $db = getDB();
-    
-    // Get current form
-    $stmt = $db->prepare("SELECT form_rating FROM players WHERE player_id = ?");
-    $stmt->execute([$player_id]);
-    $player = $stmt->fetch();
-    
-    if ($player) {
-        // Calculate new form: (current_form + match_rating) / 2
-        $new_form = round(($player['form_rating'] + $match_rating) / 2, 1);
-        
-        // Get overall for bench score calculation
-        $stmt = $db->prepare("SELECT overall_rating FROM players WHERE player_id = ?");
-        $stmt->execute([$player_id]);
-        $overall = $stmt->fetchColumn();
-        
-        $new_bench_score = calculateBenchScore($overall, $new_form);
-        
-        // Update form and bench score
-        $stmt = $db->prepare("UPDATE players SET form_rating = ?, bench_score = ? WHERE player_id = ?");
-        $stmt->execute([$new_form, $new_bench_score, $player_id]);
-        
-        return true;
-    }
-    return false;
+    $service = new PlayerService();
+    return $service->updateFormAfterMatch($player_id, $match_rating);
 }
 
 function updatePlayerStats($player_id, $performance_data) {
-    $db = getDB();
-    
-    // 1. Update basic stats
-    $stmt = $db->prepare("
-        UPDATE players SET
-            games_played = games_played + 1,
-            goals = goals + ?,
-            assists = assists + ?,
-            clean_sheets = clean_sheets + ?,
-            yellow_cards = yellow_cards + ?,
-            red_cards = red_cards + ?,
-            total_minutes = total_minutes + ?
-        WHERE player_id = ?
-    ");
-    
-    $stmt->execute([
-        $performance_data['goals'],
-        $performance_data['assists'],
-        $performance_data['clean_sheet'] ? 1 : 0,
-        $performance_data['yellow_card'] ? 1 : 0,
-        $performance_data['red_card'] ? 1 : 0,
-        $performance_data['minutes_played'],
-        $player_id
-    ]);
-    
-    // 2. Update average rating
-    $stmt = $db->prepare("
-        SELECT AVG(match_rating) as avg_rating 
-        FROM player_performances 
-        WHERE player_id = ?
-    ");
-    $stmt->execute([$player_id]);
-    $avg = $stmt->fetch();
-    
-    if ($avg && $avg['avg_rating']) {
-        $stmt = $db->prepare("UPDATE players SET average_rating = ? WHERE player_id = ?");
-        $stmt->execute([round($avg['avg_rating'], 1), $player_id]);
-    }
-
-    // 3. Update Manager Trust (New)
-    // Map rating to trust impact: 
-    // Rating >= 8.5: +0.2 | >= 7.5: +0.1 | <= 5.5: -0.1 | <= 4.0: -0.2
-    $match_rating = (float)$performance_data['match_rating'];
-    $trust_change = 0;
-    if ($match_rating >= 8.5) $trust_change = 0.2;
-    elseif ($match_rating >= 7.5) $trust_change = 0.1;
-    elseif ($match_rating <= 4.0) $trust_change = -0.2;
-    elseif ($match_rating <= 5.5) $trust_change = -0.1;
-
-    if ($trust_change != 0) {
-        $stmt = $db->prepare("
-            UPDATE players 
-            SET manager_trust = GREATEST(1.0, LEAST(10.0, manager_trust + ?)) 
-            WHERE player_id = ?
-        ");
-        $stmt->execute([$trust_change, $player_id]);
-    }
+    $service = new PlayerService();
+    return $service->updateStatsAfterMatch($player_id, $performance_data);
 }
 
 /**

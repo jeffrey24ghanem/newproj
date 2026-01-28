@@ -1,0 +1,332 @@
+/* FC25 Manager - Mobile Responsiveness */
+
+/* ============================================
+   MOBILE NAVIGATION SYSTEM
+   ============================================ */
+
+/* Hamburger Menu Toggle Button */
+.mobile-menu-toggle {
+    display: none;
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 1001;
+    width: 48px;
+    height: 48px;
+    background: var(--primary);
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.4);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.mobile-menu-toggle:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 16px rgba(124, 58, 237, 0.6);
+}
+
+.mobile-menu-toggle span {
+    width: 24px;
+    height: 3px;
+    background: white;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+.mobile-menu-toggle.active span:nth-child(1) {
+    transform: rotate(45deg) translate(8px, 8px);
+}
+
+.mobile-menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.mobile-menu-toggle.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -7px);
+}
+
+/* Mobile Overlay */
+.mobile-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 999;
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.mobile-overlay.active {
+    display: block;
+    opacity: 1;
+}
+
+/* ============================================
+   TABLET BREAKPOINT (< 1024px)
+   ============================================ */
+@media (max-width: 1023px) {
+
+    /* Show mobile menu toggle */
+    .mobile-menu-toggle {
+        display: flex;
+    }
+
+    /* Slide-out sidebar */
+    .sidebar {
+        position: fixed;
+        left: -280px;
+        top: 0;
+        height: 100vh;
+        z-index: 1000;
+        transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 2px 0 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .sidebar.mobile-open {
+        left: 0;
+    }
+
+    /* Full width main content */
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+        padding: 80px 40px 48px 40px;
+    }
+
+    /* Responsive stats grid */
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+    /* Responsive player grid */
+    .player-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Smaller page title */
+    .page-title {
+        font-size: 2.5rem;
+    }
+
+    /* Touch-friendly navigation */
+    .nav-link {
+        padding: 16px 24px;
+        font-size: 1rem;
+        min-height: 48px;
+    }
+
+    /* Button groups stack */
+    .btn-group {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+}
+
+/* ============================================
+   MOBILE BREAKPOINT (< 768px)
+   ============================================ */
+@media (max-width: 767px) {
+
+    /* Single column stats */
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    /* Force single column grids */
+    .grid-2,
+    .grid-3 {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* Compact main content */
+    .main-content {
+        padding: 80px 20px 32px 20px;
+    }
+
+    /* Smaller page header */
+    .page-header {
+        margin-bottom: 32px;
+    }
+
+    .page-title {
+        font-size: 2rem;
+        line-height: 1.1;
+    }
+
+    .page-subtitle {
+        font-size: 0.95rem;
+    }
+
+    /* Stack content header */
+    .content-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+
+    /* Full width buttons */
+    .btn-group {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .btn-group .btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    /* Compact stat cards */
+    .stat-card {
+        padding: 24px;
+    }
+
+    .stat-value {
+        font-size: 2rem;
+    }
+
+    /* Compact modals */
+    .modal-content {
+        padding: 32px 24px;
+        max-width: 100%;
+        margin: 20px;
+    }
+
+    .modal-title {
+        font-size: 1.5rem;
+    }
+}
+
+/* ============================================
+   SMALL MOBILE (< 480px)
+   ============================================ */
+@media (max-width: 479px) {
+
+    /* Extra compact spacing */
+    .main-content {
+        padding: 70px 16px 24px 16px;
+    }
+
+    .page-title {
+        font-size: 1.75rem;
+    }
+
+    .stat-card {
+        padding: 20px;
+    }
+
+    .stat-value {
+        font-size: 1.75rem;
+    }
+
+    /* Smaller buttons */
+    .btn {
+        padding: 12px 20px;
+        font-size: 0.8rem;
+    }
+
+    /* Compact table cells */
+    .table th,
+    .table td {
+        padding: 16px 12px;
+        font-size: 0.85rem;
+    }
+}
+
+/* ============================================
+   TOUCH OPTIMIZATION
+   ============================================ */
+@media (max-width: 1023px) {
+
+    /* Minimum touch target size (48px) */
+    .btn,
+    .nav-link,
+    input[type="button"],
+    input[type="submit"],
+    button,
+    .page-link {
+        min-height: 48px;
+        min-width: 48px;
+    }
+
+    /* Larger form inputs */
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="number"],
+    input[type="date"],
+    select,
+    textarea {
+        min-height: 48px;
+        font-size: 16px;
+        /* Prevents iOS zoom */
+        padding: 12px 16px;
+    }
+
+    /* Larger checkboxes and radios */
+    input[type="checkbox"],
+    input[type="radio"] {
+        width: 24px;
+        height: 24px;
+        cursor: pointer;
+    }
+
+    /* Touch-friendly spacing */
+    .btn-group .btn {
+        margin: 4px 0;
+    }
+
+    /* Larger clickable areas */
+    .nav-link {
+        padding: 16px 24px;
+    }
+
+    /* Better tap targets for badges */
+    .badge {
+        padding: 8px 16px;
+        font-size: 0.75rem;
+    }
+}
+
+/* ============================================
+   MOBILE UTILITIES
+   ============================================ */
+
+/* Hide on mobile */
+@media (max-width: 767px) {
+    .hide-mobile {
+        display: none !important;
+    }
+}
+
+/* Show only on mobile */
+.show-mobile {
+    display: none !important;
+}
+
+@media (max-width: 767px) {
+    .show-mobile {
+        display: block !important;
+    }
+}
+
+/* Prevent horizontal scroll */
+body {
+    overflow-x: hidden;
+}
+
+.main-content,
+.content-inner {
+    max-width: 100%;
+    overflow-x: hidden;
+}

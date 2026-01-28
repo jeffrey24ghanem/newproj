@@ -1,0 +1,17 @@
+# Environment
+.env
+
+# Dependencies
+/vendor/
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db

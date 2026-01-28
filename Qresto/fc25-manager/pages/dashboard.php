@@ -1,5 +1,7 @@
 <?php
 require_once '../includes/functions.php';
+require_once '../includes/atmosphere.php';
+require_once '../includes/narrative.php';
 requireLogin();
 
 $save = getActiveSave();
@@ -11,6 +13,8 @@ if (!$save) {
 $stats = getDashboardStats($save['save_id']);
 $season_stats = getSeasonStats($save['save_id']);
 $recent_matches = getMatches($save['save_id'], 5);
+$headlines = getLatestHeadlines($save['save_id'], 5);
+$mood_class = getAtmosphere($save['save_id']);
 
 // Set club colors as CSS variables
 $primary_color = $save['primary_color'];
@@ -30,7 +34,23 @@ $secondary_color = $save['secondary_color'];
         }
     </style>
 </head>
-<body>
+<body class="<?= $mood_class ?>">
+    <!-- News Ticker -->
+    <div class="news-ticker-container">
+        <div class="ticker-label">BREAKING</div>
+        <div class="ticker-wrap">
+            <div class="ticker-move">
+                <?php foreach($headlines as $h): ?>
+                    <div class="ticker-item">
+                        <span class="sentiment-<?= $h['sentiment'] ?>">●</span> 
+                        <?= htmlspecialchars($h['headline_text']) ?>
+                        <span style="opacity: 0.5; margin-left: 8px;">[<?= date('H:i', strtotime($h['created_at'])) ?>]</span>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+        </div>
+    </div>
+
     <div class="dashboard">
         <?php include '../includes/navbar.php'; ?>
 

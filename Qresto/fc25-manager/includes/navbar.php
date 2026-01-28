@@ -11,27 +11,40 @@ function isPageActive($pageName) {
 $navMenu = [
     'Main' => [
         ['label' => 'Dashboard',    'url' => 'dashboard.php',      'icon' => '📊'],
+        ['label' => 'Social Hub',   'url' => 'share_lineup.php',   'icon' => '📸'],
+        ['label' => 'Season Recap', 'url' => 'share_season.php',   'icon' => '🖼️'],
     ],
     'Squad Management' => [
         ['label' => 'Squad',        'url' => 'squad.php',          'icon' => '👥'],
         ['label' => 'Lineup',       'url' => 'lineup.php',         'icon' => '📋'],
-        ['label' => 'Academy',      'url' => 'academy.php',        'icon' => '🎓'],
+        ['label' => 'Development',  'url' => 'player_development.php', 'icon' => '🎓'],
+        ['label' => 'Academy',      'url' => 'academy.php',        'icon' => '🏫'],
         ['label' => 'Transfers',    'url' => 'transfers.php',      'icon' => '🔄'],
     ],
     'Match Day' => [
         ['label' => 'Matches',      'url' => 'matches.php',        'icon' => '⚽'],
-        ['label' => 'War Room',     'url' => 'war_room.php',       'icon' => '⚔️'],
+        ['label' => 'Match Prep',   'url' => 'match_preparation.php', 'icon' => '⚔️'],
+        ['label' => 'Edit Match',   'url' => 'edit_match_details.php', 'icon' => '📝'],
+        ['label' => 'Trophy Cabinet', 'url' => 'trophy_cabinet.php', 'icon' => '🏆'],
+        ['label' => 'Pitch View',   'url' => 'pitch_view.php',     'icon' => '🏟️'],
+        ['label' => 'War Room',     'url' => 'war_room.php',       'icon' => '💼'],
         ['label' => 'Live Command', 'url' => 'live_match.php',     'icon' => '🔴'],
     ],
-    'Analysis' => [
+    'Analytics' => [
         ['label' => 'Performance',  'url' => 'performance.php',    'icon' => '📈'],
         ['label' => 'Statistics',   'url' => 'stats.php',          'icon' => '📑'],
+        ['label' => 'Compare Players', 'url' => 'player_comparison.php', 'icon' => '⚖️'],
         ['label' => 'Career Legend','url' => 'career_summary.php', 'icon' => '🏆'],
+        ['label' => 'Achievements', 'url' => 'achievements.php',   'icon' => '🎖️'],
+        ['label' => 'AI Assistant', 'url' => 'insights.php',       'icon' => '✨'],
     ],
     'Club Operations' => [
         ['label' => 'Finance',      'url' => 'finance.php',        'icon' => '💰'],
         ['label' => 'Import Data',  'url' => 'import.php',         'icon' => '📥'],
-        ['label' => 'Settings',     'url' => 'settings.php',       'icon' => '⚙️'],
+    ],
+    'Settings' => [
+        ['label' => 'AI Config',    'url' => 'api_setup.php',      'icon' => '🤖'],
+        ['label' => 'Account',      'url' => 'settings.php',       'icon' => '⚙️'],
     ]
 ];
 ?>
@@ -65,7 +78,7 @@ $navMenu = [
             </nav>
             
             <div style="margin-top: auto; padding-top: 20px; border-top: 1px solid var(--card-border);">
-                <a href="../logout.php" class="nav-link" style="color: var(--danger);">
+                <a href="../api/logout.php" class="nav-link" style="color: var(--danger);">
                     <span class="nav-icon">🚪</span>
                     <span>Logout</span>
                 </a>

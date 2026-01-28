@@ -1,6 +1,7 @@
 /* FC25 Manager Career Companion - Ultra Premium Glassmorphism Theme */
 @import 'variables.css';
 @import 'loader.css';
+@import 'ui-fixes.css';
 
 
 .modal {
@@ -791,4 +792,124 @@ a {
     font-size: 0.9rem;
 }
 
-   / *     P a g e     L o a d e r     * /     
+/* --- ATMOSPHERE THEMES --- */
+
+/* Victory Theme (Gold/Success) */
+body.theme-victory {
+    --primary-color: #ffd700;
+    --primary-light: #ffe44d;
+    --secondary-color: #10b981;
+    --bg-dark: #12100a;
+    /* Warm dark */
+    background:
+        radial-gradient(circle at 0% 0%, rgba(255, 215, 0, 0.15) 0%, transparent 60%),
+        radial-gradient(circle at 100% 0%, rgba(16, 185, 129, 0.1) 0%, transparent 50%),
+        #050507;
+}
+
+/* Crisis Theme (Red/Danger) */
+body.theme-crisis {
+    --primary-color: #ef4444;
+    --primary-light: #f87171;
+    --secondary-color: #b91c1c;
+    --bg-dark: #1a0505;
+    /* Red dark */
+    border-top: 4px solid #ef4444;
+    /* Subtle danger indicator */
+    background:
+        radial-gradient(circle at 50% 0%, rgba(239, 68, 68, 0.15) 0%, transparent 70%),
+        #050000;
+}
+
+/* Match Day Theme (Stark/Stadium) */
+body.theme-matchday {
+    --primary-color: #fff;
+    --primary-light: #fff;
+    --bg-dark: #000;
+    --card-bg: rgba(20, 20, 20, 0.95);
+    background:
+        repeating-linear-gradient(45deg,
+            rgba(255, 255, 255, 0.03) 0,
+            rgba(255, 255, 255, 0.03) 1px,
+            transparent 1px,
+            transparent 10px),
+        #0a0a0a;
+}
+
+body.theme-matchday .page-title {
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+    letter-spacing: -0.05em;
+}
+
+/* --- NEWS TICKER --- */
+.news-ticker-container {
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    height: 40px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    position: fixed;
+    /* Forced Fixed */
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 2000;
+    /* Super High Z-Index */
+}
+
+.ticker-label {
+    background: var(--primary-color);
+    color: #000;
+    font-weight: 900;
+    font-size: 0.7rem;
+    padding: 0 16px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+    z-index: 2;
+}
+
+.ticker-wrap {
+    width: 100%;
+    overflow: hidden;
+    padding-left: 100%;
+    /* Start off-screen */
+}
+
+@keyframes ticker {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+
+    100% {
+        transform: translate3d(-100%, 0, 0);
+    }
+}
+
+.ticker-move {
+    display: inline-block;
+    white-space: nowrap;
+    animation: ticker 25s linear infinite;
+}
+
+.ticker-item {
+    display: inline-block;
+    padding: 0 2rem;
+    font-size: 0.8rem;
+    color: #fff;
+    font-weight: 600;
+}
+
+.sentiment-positive {
+    color: var(--success);
+}
+
+.sentiment-negative {
+    color: var(--danger);
+}
+

@@ -1,8 +1,16 @@
 <?php
-require_once 'includes/functions.php';
+require_once 'config/bootstrap.php';
+
+use FC25Manager\Auth\UserService;
+use FC25Manager\Security\CsrfProtection;
+
+$userService = new UserService();
+
+// Check remember me cookie
+$userService->checkRememberMe();
 
 // If already logged in, redirect to dashboard
-if (isLoggedIn()) {
+if ($userService->getCurrentUser()) {
     header('Location: pages/dashboard.php');
     exit;
 }
@@ -172,6 +180,7 @@ if (isLoggedIn()) {
                 <p class="modal-subtitle">Authorize your credentials to resume command.</p>
             </div>
             <form id="loginForm" onsubmit="handleLogin(event)">
+                <?= CsrfProtection::tokenField() ?>
                 <div class="form-group mb-4">
                     <label class="form-label" style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 800;">Username</label>
                     <input type="text" name="username" class="form-input" placeholder="e.g. gaffer_01" required>
@@ -179,6 +188,12 @@ if (isLoggedIn()) {
                 <div class="form-group mb-4">
                     <label class="form-label" style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 800;">Security Key</label>
                     <input type="password" name="password" class="form-input" placeholder="••••••••" required>
+                </div>
+                <div class="form-group mb-4">
+                    <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                        <input type="checkbox" name="remember_me" value="1">
+                        <span style="font-size: 0.85rem; color: var(--text-secondary);">Remember me for <?= REMEMBER_ME_DAYS ?> days</span>
+                    </label>
                 </div>
                 <div id="loginMessage"></div>
                 <button type="submit" class="btn btn-primary" style="width: 100%; padding: 18px; margin-top: 12px;">AUTHORIZE ACCESS</button>
@@ -195,6 +210,7 @@ if (isLoggedIn()) {
                 <p class="modal-subtitle">Initialize your managerial identity today.</p>
             </div>
             <form id="registerForm" onsubmit="handleRegister(event)">
+                <?= CsrfProtection::tokenField() ?>
                 <div class="grid-2 mb-4">
                     <div class="form-group">
                         <label class="form-label" style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 800;">Codename</label>
@@ -254,26 +270,40 @@ if (isLoggedIn()) {
         function handleRegister(e) {
             e.preventDefault();
             const formData = new FormData(e.target);
+            const messageDiv = document.getElementById('registerMessage');
+            
             if (formData.get('password') !== formData.get('confirm_password')) {
-                document.getElementById('registerMessage').innerHTML = '<div class="alert alert-error mt-4">Passwords do not match!</div>';
+                messageDiv.innerHTML = '<div class="alert alert-error mt-4">Passwords do not match!</div>';
                 return;
             }
+            
             fetch('api/register.php', { method: 'POST', body: formData })
-                .then(r => r.json())
+                .then(r => {
+                    const contentType = r.headers.get('content-type');
+                    if (!contentType || !contentType.includes('application/json')) {
+                        return r.text().then(text => {
+                            throw new Error('Server error: ' + text.substring(0, 200));
+                        });
+                    }
+                    return r.json();
+                })
                 .then(data => {
                     if (data.success) {
-                        const content = document.querySelector('#registerModal .modal-content');
-                        content.innerHTML = `
-                            <div style="text-align: center; padding: 40px 0;">
-                                <div style="font-size: 4rem; margin-bottom: 24px;">✅</div>
-                                <h2 style="font-size: 2rem; font-weight: 900; margin-bottom: 12px;">IDENTITY VERIFIED</h2>
-                                <p style="color: var(--text-secondary);">Initializing your managerial fingerprints...</p>
-                            </div>
-                        `;
-                        setTimeout(() => window.location.href = 'pages/club_selection.php', 1500);
+                        messageDiv.innerHTML = '<div class="alert alert-success mt-4">Registration successful! Logging you in...</div>';
+                        setTimeout(() => {
+                            // Auto-login after registration
+                            const loginForm = document.getElementById('loginForm');
+                            loginForm.querySelector('[name="username"]').value = formData.get('username');
+                            loginForm.querySelector('[name="password"]').value = formData.get('password');
+                            handleLogin({ preventDefault: () => {}, target: loginForm });
+                        }, 1000);
                     } else {
-                        document.getElementById('registerMessage').innerHTML = '<div class="alert alert-error mt-4">' + data.message + '</div>';
+                        messageDiv.innerHTML = '<div class="alert alert-error mt-4">' + data.message + '</div>';
                     }
+                })
+                .catch(err => {
+                    console.error('Registration error:', err);
+                    messageDiv.innerHTML = '<div class="alert alert-error mt-4">Registration failed. Check console for details.</div>';
                 });
         }
 
